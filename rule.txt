@@ -1,0 +1,395 @@
+# docs-site Migration Summary and Adaptation Guide for Similar Projects
+
+**Purpose:** Provide a practical adaptation guide for the next site extracted from the same monorepo. Decouple first, replace branding second, and modify product content last.  
+**Working approach:** Use grep to locate large-scale mechanical changes and sed for batch replacements. Preserve the framework and remove Prisma-specific business assumptions. Do not edit one file at a time with repeated confirmation cycles.
+
+---
+
+## 1. What This Migration Actually Accomplished
+
+The starting point was not a new documentation site built from scratch. It was the extraction of an existing docs application from the original monorepo into an independent repository.
+
+The `master` branch was still only partially independent:
+
+- The code had been separated, but still referenced monorepo paths.
+- `next.config.mjs` still imported `../../packages/ui` and `../../composer`.
+- `package.json` still used `catalog:` and `workspace:*`.
+- The build still depended on `fetch-openapi`.
+- Sentry, PostHog, Composer, and Vercel-specific configuration were still attached.
+
+The target state after `feat/dev_a`:
+
+- An independent Next.js application that can install, build, and start on its own.
+- Shared UI migrated to published packages: `@kumo-group/docs-ui` and `@kumo-group/eclipse`.
+- Public routes remain mounted under the developer site: `/docs` and `/docs-static`.
+- Production runs with `pnpm build && pnpm start`, not `pnpm dev`.
+- The existing Caddy reverse proxy is sufficient. No Docker all-in-one setup or additional nginx inside the container is needed.
+
+`git diff --stat master...HEAD`:
+
+- 179 files changed
+- 11,265 insertions, 15,365 deletions
+
+## 2. Classify the Diff by Change Type
+
+Do not redo the migration file by file.
+
+### A. Repository Independence
+
+- Added `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.source/*`, and `next-env.d.ts`.
+- Replaced all `catalog:` and `workspace:*` dependencies with explicit versions.
+- Removed references to `../../packages` and `../../composer`.
+- Updated README and AGENTS for independent repository setup and deployment.
+
+### B. Shared Package Renaming and Path Updates
+
+- `@prisma-docs/ui` → `@kumo-group/docs-ui`
+- `@prisma/eclipse` → `@kumo-group/eclipse`
+- Updated font paths from `packages/eclipse/src/...` to `node_modules/@kumo-group/eclipse/dist/...`.
+- Updated PostCSS imports from `@prisma-docs/ui/postcss.config` to `@kumo-group/eclipse/postcss.config`.
+- Updated CSS imports to use the new packages.
+- Removed `tsconfig` paths pointing to `../../packages/ui`.
+
+### C. Build Pipeline Reduction
+
+- Removed `fetch-openapi`, `generate-docs`, `generate-postman-collection`, and `lint-versions`.
+- Changed the build from `fetch-openapi + last-modified + next build` to `last-modified + next build`.
+- Removed `build:composer`.
+- Removed `fumadocs-openapi`, `openapi-to-postmanv2`, `@sentry/nextjs`, and `posthog-js`.
+
+### D. Removal of the Runtime Platform Shell
+
+Removed from `next.config.mjs`:
+
+- `composerNextConfig`, `composerBuild`, and `composerPublicDocumentHeaders`.
+- The Sentry wrapper.
+- Shared workspace CSP configuration, replacing it with basic security headers owned by this application.
+
+Removed from the layout:
+
+- GTM, OpenAI pixel, Freebuff, Tolt, and Promptwatch.
+- Agent retrieval prompts.
+- PostHog search tracking.
+
+Also removed:
+
+- `instrumentation.ts` and `instrumentation-client.ts`
+- `sentry.edge.config.ts` and `sentry.server.config.ts`
+- `tracking-provider`, `utm-persistence`, and `not-found-tracker`
+- Files related to `prisma-output-colors`
+
+### E. Domain and Branding
+
+- Changed the public origin to `https://dev.kumose.cc`.
+- Changed the documentation URL to `https://dev.kumose.cc/docs`.
+- Updated JSON-LD and `llms.txt` links to use `getBaseUrl()` instead of hardcoded legacy domains.
+- Updated package names, logos, and menu components to use Kumo packages.
+
+### F. Product Content Replacement
+
+This is the second phase, not part of repository decoupling.
+
+- The old Prisma documentation tree is no longer the current content root.
+- The current top-level directories under `content/docs` are `melon`, `shark`, and `turalyon`.
+- Never directly rename a Prisma product to a Kumo product.
+- Delete products, CLI commands, APIs, and version trees that do not exist. Do not invent replacements.
+
+### G. Redirect Configuration
+
+- The `vercel.json` on `master` contained 8,001 lines.
+- The current `vercel.json` was cleared.
+- `next.config.mjs` still contains 319 redirect sources, the same number as `master`.
+- Conclusion: application-level redirects remain in `next.config.mjs`; the large Vercel-level redirect configuration was not migrated to the current independent deployment model.
+- For the next project, do not clear `vercel.json` automatically. First determine whether production traffic enters through Caddy or Vercel, then decide where redirects belong.
+
+## 3. Overall Migration Sequence
+
+**Core principle:** First make the application independent of the monorepo and ensure it starts independently. Then replace shared branding packages. Only after that should product content be changed.
+
+### Step 0: Establish the Boundary
+
+Inspect only:
+
+- The source application directory, such as `apps/<name>`.
+- `package.json`, `next.config`, `tsconfig`, PostCSS, and global CSS.
+- All `../../` references.
+- All `workspace:*` and `catalog:` dependencies.
+- Whether build scripts depend on other repositories or remote downloads.
+- Public mount paths, `assetPrefix`, and reverse-proxy paths.
+
+Do not start by reading the entire business codebase or editing MDX content.
+
+### Step 1: Extract the Independent Repository
+
+- Copy only the files owned by the application.
+- Add the files required for an independent repository: `package.json`, lockfile, README, and gitignore.
+- Change commands to run from the repository root. Do not use `pnpm --filter`.
+
+### Step 2: Remove Monorepo Dependencies
+
+The following patterns must be replaced:
+
+- `../../packages/**`
+- `../../composer/**`
+- `../../apps/**`
+- `workspace:*`
+- `catalog:`
+- `tsconfig` paths pointing into the monorepo.
+- Font, CSS, and static asset paths pointing into the monorepo.
+
+There are only two valid options for shared code:
+
+- If it has been published as an npm package, update the imports and specify an explicit version.
+- If it has not been published, publish it first and then update the application.
+
+Do not retain workspace references.
+
+### Step 3: Remove Platform Capabilities the Independent Site Does Not Need
+
+Remove by default unless the new product explicitly requires them:
+
+- Composer, `COMPOSER_BUILD`, and standalone-specific configuration.
+- Sentry.
+- PostHog and other advertising or analytics pixels.
+- Build-time remote OpenAPI downloads.
+- Vercel-specific instrumentation.
+- Linting and generation scripts that only serve the old product.
+
+Preserve:
+
+- Next.js redirects, rewrites, and headers.
+- `basePath` and `assetPrefix`.
+- Documentation infrastructure such as search, Markdown, and LLM indexes.
+- `last-modified`, if pages still display update timestamps.
+
+### Step 4: Replace Branding and Domains
+
+Only update these entry points. Do not perform a global replacement:
+
+- Package imports.
+- Logo, menus, and site name.
+- `NEXT_PUBLIC_SITE_ORIGIN` and `getBaseUrl()`.
+- Absolute URLs in JSON-LD, canonical metadata, and `llms.txt`.
+- Local and production URLs in README.
+
+### Step 5: Handle Product Content in a Separate Phase
+
+- First establish which documentation pages actually exist for the new products.
+- Delete or replace entire documentation trees for products that do not exist.
+- Decide whether old URLs need redirects based on actual access requirements.
+- Never perform fake migrations such as `Prisma X` → `Kumo X`.
+
+### Step 6: Local Acceptance Checks
+
+At minimum, run:
+
+1. `pnpm install`
+2. `pnpm types:check`
+3. `pnpm build`
+4. Run `pnpm start`, open the mounted route, and verify that static assets load with the correct prefix.
+
+Testing rules are covered in Section 9. After completing a batch of mechanical replacements, run `pnpm test` once. Do not test after every individual file edit.
+
+Do not automatically run external-link checks, spellcheck, Playwright, or agent-ready checks unless the changes affect those areas.
+
+## 4. Shortest Execution Checklist for the Next Similar Project
+
+Assume the next project is a blog, handbook, site, or Eclipse application extracted from the same monorepo.
+
+1. Copy the application into the new repository.
+2. Immediately grep for these patterns as the initial preflight checklist:
+   - `../../`
+   - `workspace:`
+   - `catalog:`
+   - `@prisma-docs/`
+   - `@prisma/eclipse`
+   - `composer`
+   - `sentry`
+   - `posthog`
+   - `fetch-openapi`
+   - `vercel.json`
+3. Replace catalog and workspace dependencies with pinned versions, then generate an independent lockfile.
+4. Batch-update shared package imports, fonts, CSS, and PostCSS paths using the grep + sed procedure in Section 10.
+5. Update `tsconfig` paths to use `node_modules` or package exports.
+6. Remove monorepo, Composer, Sentry, analytics scripts, and dependencies. Apply the testing rules in Section 9 to preserve framework tests and remove obsolete business assumptions.
+7. Update `basePath`, `assetPrefix`, port, and origin to match the new mount configuration.
+8. Keep README focused on independent installation, development, building, starting, and reverse-proxy paths.
+9. Run `pnpm install && pnpm build && pnpm start`.
+10. Configure the existing Caddy reverse proxy to route to the new paths.
+
+At this point, decoupling is complete.
+
+Do not include content rewriting, information architecture redesign, static export, or Dockerization in this phase.
+
+## 5. Deployment Conclusions to Reuse
+
+This is a Next.js server-side application, not a static site.
+
+Production deployment:
+
+- `pnpm install`
+- `pnpm build`
+- `pnpm start`
+- Keep the process running under a process supervisor.
+- Use Caddy to reverse-proxy both page routes and static asset routes.
+
+Do not:
+
+- Run `pnpm dev` in production.
+- Build a Docker all-in-one setup just to deploy.
+- Run another nginx instance inside the application container.
+- Switch to a purely static deployment before search has been adapted.
+
+Current `docs-site` configuration:
+
+- Page mount path: `/docs`
+- Static asset path: `/docs-static`
+- Production port: `3001`
+- `NEXT_PUBLIC_SITE_ORIGIN` must contain only the origin, not `/docs`.
+
+## 6. Explicitly Avoid Unnecessary Work
+
+The next agent must not do the following unless the user explicitly requests it:
+
+1. Do not start with a full repository code walkthrough. Preflight should focus on build configuration, dependencies, cross-repository paths, and mount configuration.
+2. Do not replace Prisma product names with Kumo product names using sed. Mechanical strings such as package names, paths, and domains may be batch-replaced; product semantics may not.
+3. Do not create a Python migration script for every small batch of changes. The `scripts/migrate_kumo_*.py` scripts left by this migration are temporary artifacts, not templates. Use grep + sed for large-scale replacements following a consistent pattern.
+4. Do not commit `.migration-backups`, `.bak` files, or cleanup scripts into the final tree.
+5. Do not rewrite all documentation content during the decoupling phase.
+6. Do not clear redirect configuration files just to make the repository look clean.
+7. Do not restore Composer, Vercel, Sentry, or PostHog by default.
+8. Do not reconnect the independent site to the monorepo workspace.
+9. Do not run full lint, spellcheck, or external-link checks after every replacement. Do not test after every individual file edit.
+10. Do not discuss static export, Docker, or nginx unless the user asks about deployment choices. The default is a Node production process behind Caddy.
+11. Do not change browser persistence keys unless compatibility with existing data has been confirmed.
+12. Do not rename old product documentation and leave it in place as if it were new product documentation.
+
+## 7. Migration Residue That Must Not Be Copied into the Next Project
+
+The following items were not fully cleaned up in this migration. Complete them in the next project:
+
+- `components.json` still points to `../../packages/ui/src/styles/globals.css`.
+- `scripts/migrate_kumo_*.py` scripts remain.
+- `source.config.ts` and some pages still contain `COMPOSER_BUILD` branches.
+- `vercel.json` was cleared, but `AGENTS.md` and some scripts still refer to it.
+- Comments in `next.config.mjs` still mention `vercel.json` and Vercel caching.
+- Content has been replaced with new products, but `next.config` still contains many redirects to old documentation routes.
+
+Completion criteria for the next project:
+
+- No remaining `../../packages`, `../../composer`, `workspace:*`, or `catalog:` references.
+- Independent install, build, and start all succeed.
+- Reverse-proxy paths and `assetPrefix` are consistent.
+- No migration scripts, backups, or empty placeholder configuration files are committed.
+
+## 8. Agent Kickoff Instructions
+
+When the user says, "Extract the next site using the docs-site approach," execute the checklist in Section 4 directly.
+
+Decouple first, replace packages second, update mount configuration third, and only then ask whether product content should be changed.
+
+For large-scale changes following the same pattern, use one grep pass, one sed pass, and one verification pass as described in Section 10.
+
+Do not write a long plan first. Do not edit one file at a time with repeated back-and-forth. Do not start with a full repository-wide search of business implementation.
+
+## 9. Testing Rules: Preserve the Framework, Remove Prisma Business Assumptions
+
+Tests follow the same principle as implementation: preserve framework behavior and remove obsolete product assumptions.
+
+Do not invent new product pages, product version trees, or redirects just to keep old tests passing.
+
+Preserve these framework tests. They validate documentation-site infrastructure, not Prisma products:
+
+- URL, `basePath`, and Markdown paths: `src/lib/urls.test.ts`
+- Canonical URLs, sitemap policy, and LLM/Markdown mechanisms.
+- Last-modified, hidden pages, page tree, footer, and TOC.
+- Proxy matcher and Markdown Vary.
+- Robots and webhook endpoints that are still active.
+- Generic UI behavior such as layout, navigation, and image zoom.
+
+Delete or remove entire test files that encode obsolete Prisma product assumptions:
+
+- Prisma ORM, Client, Migrate, Schema versions, and paths.
+- Tests tied to old product versions in `lint-versions` and `version-metadata`.
+- `prisma-output-colors`, `npm-to-vlt`, OpenAPI, and `api-page`.
+- Tests for deleted capabilities such as `agent-retrieval`.
+- Playwright tests pointing to old Prisma URLs, redirect targets, or content trees.
+
+Processing rules:
+
+1. First grep the test directories for obsolete business terms: `prisma`, `orm/v6`, `orm/v7`, `orm/v8`, `Prisma Client`, `Migrate`, `Management API`, and `prisma.io`.
+2. For each match, determine whether it tests framework behavior or an obsolete product-path assumption.
+3. For framework behavior, update only package names, domains, and examples to paths that actually exist, such as `/turalyon/routing/parameters`.
+4. For obsolete product assumptions, delete the test or the entire test file. Do not replace `/orm/v7/...` with a nonexistent Kumo path just to make the test pass.
+5. Test fixtures must come from the current real content tree. Do not create fake page trees, fake external links, or fake versions.
+6. When an implementation is deleted, delete its corresponding tests too. Do not leave empty placeholder test files.
+7. After completing a batch of test changes, run `pnpm test` once. If it fails, fix all failures by category rather than one file at a time.
+8. Run Playwright only when routes, Markdown, navigation, or page accessibility have changed. The default unit-test command is `pnpm test`.
+9. Once the content tree has been replaced with new products, tests must no longer depend on old product URLs. Remaining `/orm/v7` examples must either be replaced with real current pages or have their assertions removed.
+
+The following tests were already removed under these rules. Apply the same treatment directly in the next project; do not debate whether each one should be retained:
+
+- `src/components/api-page.test.tsx`
+- `src/lib/agent-retrieval.test.ts`
+- `src/lib/code-comment-contrast.test.ts`
+- `src/lib/content-metadata.test.ts`
+- `src/lib/lint-versions.test.ts`
+- `src/lib/npm-to-vlt.test.ts`
+- `src/lib/prisma-output-colors.test.ts`
+- `src/lib/version-metadata.test.ts`
+
+The following tests were modified but may still contain old path assumptions. Re-review them as a batch in the next project:
+
+- `src/lib/canonical.test.ts`
+- `src/lib/sitemap-policy.test.ts`
+- `src/lib/proxy-matcher.test.ts`
+- `src/lib/client-page-tree.test.ts`
+- `src/components/version-switcher.test.ts`
+- `tests/markdown-redirects.spec.ts`
+
+## 10. Large-Scale Changes: Locate with grep, Replace in Batches with sed
+
+Mechanical replacements following the same pattern must be completed as a batch. Never open one file, change two lines, and ask what to do next.
+
+Use grep + sed for repeated mechanical patterns across multiple files:
+
+- `@prisma-docs/ui` → `@kumo-group/docs-ui`
+- `@prisma/eclipse` → `@kumo-group/eclipse`
+- Replace `catalog:` and `workspace:*` dependencies with pinned versions. Use `package.json` as the source of truth, then run `pnpm install`.
+- Cross-repository paths such as `../../packages/...` and `../../composer/...`.
+- Font, CSS, and PostCSS imports from old packages.
+- Old domains and package scopes in code and configuration.
+- Old imports in tests and scripts.
+
+Do not use sed for:
+
+- Product names, product capabilities, CLI commands, APIs, or documentation trees.
+- Business logic, version systems, or redirect semantics.
+- Browser persistence keys.
+- Generated files such as `.source/**`, `pnpm-lock.yaml`, and `cache/**`.
+
+Standard batch workflow:
+
+1. Define a replacement table specifying the old string, new string, and permitted directories.
+2. Use grep to list all matches, excluding `node_modules`, `.next`, `.source`, lockfiles, and content正文.
+3. Confirm that all matches represent the same mechanical pattern and do not contain mixed business semantics.
+4. Apply the replacements once using sed or an equivalent batch operation. On macOS, use `sed -i ''`.
+5. Run grep again to confirm that the old pattern has zero matches in the target scope, except for explicitly permitted historical comments or redirects.
+6. Only then run `pnpm test`, `pnpm types:check`, and `pnpm build` as appropriate.
+7. If validation fails, fix the failures by category as a batch. Do not return to editing and testing one file at a time.
+
+Recommended commands:
+
+```bash
+rg -n '@prisma-docs/ui|@prisma/eclipse|workspace:|catalog:|\.\./\.\./packages|\.\./\.\./composer' \
+  --glob '!node_modules/**' --glob '!.next/**' --glob '!.source/**' --glob '!pnpm-lock.yaml' --glob '!content/**'
+
+rg -l '@prisma-docs/ui' --glob '!node_modules/**' --glob '!.next/**' --glob '!.source/**' --glob '!content/**' \
+  | xargs sed -i '' 's#@prisma-docs/ui#@kumo-group/docs-ui#g'
+```
+
+Handle one category of pattern per batch. Replace package names first, then cross-repository paths, then domains, and finally remove dependencies. Do not mix package-name replacement and product-content rewriting in the same sed batch.
+
+By default, exclude `content/**` from this sed workflow. Content belongs to the product phase and should be replaced or removed as an entire tree, not mechanically renamed.
+
+After each batch, record the actual grep/sed commands executed and any remaining matches.
