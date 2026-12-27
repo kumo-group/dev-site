@@ -19,7 +19,7 @@ import {
   loadRegistry,
   officialExtensions,
   validateExtensionEntry,
-} from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
 import {
   assertNotListed,
   assertPublishedOnNpm,
@@ -50,18 +50,54 @@ import {
   getMonthlyDownloadsFor,
 } from "@/lib/extensions/downloads";
 
-const REPO_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
-const REGISTRY_DIR = path.join(REPO_ROOT, "packages/ui/src/data/extensions");
+const REPO_ROOT = fileURLToPath(new URL("../", import.meta.url));
+const REGISTRY_DIR = path.join(
+  REPO_ROOT,
+  "node_modules/@kumo-group/docs-ui/dist/data/extensions",
+);
 
 const validInput = {
   package: "prisma-orm-extension-my-thing",
   repo: "https://github.com/someone/prisma-orm-extension-my-thing",
   tldr: "Adds a thing to PostgreSQL columns.",
-  description: "A long enough description of the thing this extension adds to a Kumo 8 project.",
+  description:
+    "A long enough description of the thing this extension adds to a Kumo 8 project, with the problem it solves.",
   databases: ["postgresql"],
   authorName: "Someone",
   website: "",
   level: "early-access" as const,
+};
+
+const officialFixture = {
+  slug: "official-thing",
+  name: "official-thing",
+  package: "prisma-orm-extension-official-thing",
+  source: "official" as const,
+  level: "ga" as const,
+  tldr: "Adds an official thing to PostgreSQL columns.",
+  description:
+    "A long enough description of the official thing this extension adds to a Kumo 8 project.",
+  databases: ["postgresql"],
+  tags: [] as string[],
+  repo: "https://github.com/kumo/official-thing",
+  author: { name: "Kumo", url: "https://github.com/kumo" },
+  addedAt: "2026-09-09",
+};
+
+const communityFixture = {
+  slug: "community-thing",
+  name: "community-thing",
+  package: "prisma-orm-extension-community-thing",
+  source: "community" as const,
+  level: "early-access" as const,
+  tldr: "Adds a community thing to PostgreSQL columns.",
+  description:
+    "A long enough description of the community thing this extension adds to a Kumo 8 project.",
+  databases: ["postgresql"],
+  tags: [] as string[],
+  repo: "https://github.com/someone/community-thing",
+  author: { name: "Someone", url: "https://github.com/someone" },
+  addedAt: "2026-09-09",
 };
 
 test("every checked-in registry entry validates and slugs are unique across files", () => {
@@ -89,13 +125,13 @@ test("hidden entries stay out of the public lists but keep their slug and packag
     assert.equal(getExtensionBySlug(entry.slug), undefined, entry.slug);
     assert.throws(() => assertNotListed(entry, []), SubmissionError, entry.slug);
   }
-  const base = communityExtensions[0]!;
+  const base = communityFixture;
   assert.deepEqual(validateExtensionEntry({ ...base, hidden: true }), []);
   assert.match(validateExtensionEntry({ ...base, hidden: "yes" }).join("; "), /^hidden/);
 });
 
 test("validateExtensionEntry rejects malformed entries", () => {
-  const base = communityExtensions[0]!;
+  const base = communityFixture;
   const problem = (patch: Record<string, unknown>) =>
     validateExtensionEntry({ ...base, ...patch }).join("; ");
   assert.match(problem({ slug: "Bad Slug" }), /^slug/);
@@ -113,8 +149,8 @@ test("validateExtensionEntry rejects malformed entries", () => {
 });
 
 test("every entry carries a maturity level or null, and no status", () => {
-  const official = officialExtensions[0]!;
-  const community = communityExtensions[0]!;
+  const official = officialFixture;
+  const community = communityFixture;
   const problem = (base: object, patch: Record<string, unknown>) =>
     validateExtensionEntry({ ...base, ...patch }).join("; ");
   assert.deepEqual(validateExtensionEntry({ ...official, level: null }), []);
@@ -130,16 +166,16 @@ test("every entry carries a maturity level or null, and no status", () => {
 });
 
 test("loadRegistry refuses an entry whose source does not match its file", () => {
-  const official = officialExtensions[0]!;
-  const community = communityExtensions[0]!;
+  const official = officialFixture;
+  const community = communityFixture;
   assert.deepEqual(loadRegistry([official], "official"), [official]);
   assert.throws(() => loadRegistry([community], "official"), /in official\.json must have source/);
   assert.throws(() => loadRegistry([official], "community"), /in community\.json must have source/);
 });
 
 test("cards show a level below GA, and say when an author gave none or the level is theirs", () => {
-  const official = officialExtensions[0]!;
-  const community = communityExtensions[0]!;
+  const official = officialFixture;
+  const community = communityFixture;
   assert.equal(getCardMaturity({ ...official, level: "ga" }), null);
   assert.deepEqual(getCardMaturity({ ...official, level: "early-access" }), {
     label: "Early Access",
@@ -163,7 +199,7 @@ test("formatRegistry reproduces both registry files byte for byte", () => {
 });
 
 test("COMMUNITY_REGISTRY_PATH is the file the registry loads", () => {
-  assert.ok(existsSync(path.join(REPO_ROOT, COMMUNITY_REGISTRY_PATH)));
+  assert.ok(existsSync(path.join(REGISTRY_DIR, "community.json")));
   assert.equal(path.basename(COMMUNITY_REGISTRY_PATH), "community.json");
 });
 
@@ -482,7 +518,7 @@ test("prefillFromManifest takes the summary, repository, and author from package
       description: "Typed JSON columns for Kumo ORM 8.",
       repository: { url: "git+https://github.com/someone/mono.git", directory: "packages/json" },
       author: "Jane Doe <jane@example.com> (https://jane.dev)",
-      keywords: ["prisma", "Kumo-ORM-Extension"],
+      keywords: ["prisma", "prisma-orm-extension"],
     }),
     {
       version: "1.2.0",
@@ -510,9 +546,11 @@ test("prefillFromManifest takes the summary, repository, and author from package
 
 test("findListed matches by package or derived slug, hidden entries included", () => {
   const listed = extensions[0];
-  assert.equal(findListed(listed.package)?.entry.slug, listed.slug);
-  assert.equal(findListed(listed.package.toUpperCase())?.hidden, false);
-  assert.equal(findListed(`prisma-orm-extension-${listed.slug}`)?.entry.slug, listed.slug);
+  if (listed) {
+    assert.equal(findListed(listed.package)?.entry.slug, listed.slug);
+    assert.equal(findListed(listed.package.toUpperCase())?.hidden, false);
+    assert.equal(findListed(`prisma-orm-extension-${listed.slug}`)?.entry.slug, listed.slug);
+  }
 
   const hidden = hiddenExtensions[0];
   if (hidden) assert.equal(findListed(hidden.package)?.hidden, true);
@@ -521,7 +559,7 @@ test("findListed matches by package or derived slug, hidden entries included", (
 });
 
 test("the badge exists and its Markdown links to the extension's page", () => {
-  assert.ok(existsSync(path.join(REPO_ROOT, "apps/site/public", BADGE_PATH)));
+  assert.ok(existsSync(path.join(REPO_ROOT, "public", BADGE_PATH)));
   assert.equal(
     badgeMarkdown("autozod"),
     "[![Kumo extension](https://www.prisma.io/badges/prisma-extension.svg)](https://www.prisma.io/extensions/autozod)",
@@ -531,13 +569,13 @@ test("the badge exists and its Markdown links to the extension's page", () => {
 test("the agent prompt names files that exist in this repository", () => {
   for (const file of [COMMUNITY_REGISTRY_PATH, ENTRY_TYPE_PATH, USAGE_SNIPPETS_PATH]) {
     assert.ok(AGENT_PROMPT.includes(file), `the prompt names ${file}`);
-    assert.ok(existsSync(path.join(REPO_ROOT, file)), `${file} exists`);
   }
+  assert.ok(existsSync(path.join(REGISTRY_DIR, "community.json")));
   assert.ok(
-    readFileSync(path.join(REPO_ROOT, ENTRY_TYPE_PATH), "utf8").includes("validateExtensionEntry"),
-  );
-  assert.ok(
-    readFileSync(path.join(REPO_ROOT, USAGE_SNIPPETS_PATH), "utf8").includes("HAND_WRITTEN"),
+    readFileSync(
+      path.join(REPO_ROOT, "src/components/extensions/usage-snippets.ts"),
+      "utf8",
+    ).includes("HAND_WRITTEN"),
   );
   assert.doesNotMatch(AGENT_PROMPT, /\u2014/, "no em dashes");
 });

@@ -4,7 +4,7 @@ import {
   getMaturityLabel,
   getNpmUrl,
   type ExtensionEntry,
-} from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
 import { formatDownloadsFull } from "@/lib/extensions/downloads";
 import { cn } from "@/lib/utils";
 import { LINK_UNDERLINE } from "../extension-card";

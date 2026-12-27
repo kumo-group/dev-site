@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
 import { observeAnimationActivity } from "@/lib/animation-activity";
 
 // Dismissal persists in localStorage; the inline script hides the banner

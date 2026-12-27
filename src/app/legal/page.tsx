@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { ArrowRight } from "@/components/icons/forma";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/lib/url";

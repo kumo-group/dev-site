@@ -1,4 +1,4 @@
-import robotImage from "@prisma-docs/ui/assets/brand/robot.webp";
+import robotImage from "@kumo-group/docs-ui/assets/brand/robot.webp";
 import { cn } from "@/lib/utils";
 
 // The 3D agent character, introduced at the centre of the homepage's agent-loop

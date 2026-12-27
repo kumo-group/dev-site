@@ -1,4 +1,4 @@
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { postgresContent } from "@/components/product/content/postgres";
 import { ProductPage } from "@/components/product/product-page";

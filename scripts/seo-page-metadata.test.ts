@@ -24,11 +24,11 @@ import { buildLlmsFullContent, buildLlmsIndexContent } from "@/app/llms-content"
 import { createPageMetadata } from "@/lib/page-metadata";
 import { SITE_NAME } from "@/lib/site-metadata";
 
-const BASE_URL = "https://www.prisma.io";
+const BASE_URL = "https://dev.kumose.cc";
 
 // `getBaseUrl()` reads this, so canonical and OG URLs are the production ones
 // here instead of the localhost dev fallback.
-process.env.NEXT_PUBLIC_PRISMA_URL = BASE_URL;
+process.env.NEXT_PUBLIC_SITE_ORIGIN = BASE_URL;
 
 const APP_DIR = path.join(fileURLToPath(new URL("../src/app", import.meta.url)));
 

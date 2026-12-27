@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Clipboard } from "lucide-react";
-import { CodeBlock, Pre } from "@prisma/eclipse";
+import { CodeBlock, Pre } from "@kumo-group/eclipse";
 import { AGENTS_SNIPPET } from "@/lib/agents-snippet";
 
 /**

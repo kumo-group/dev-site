@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { cn } from "@/lib/cn";
-import { Action, Button } from "@prisma/eclipse";
+import { Action, Button } from "@kumo-group/eclipse";
 
 interface ContentBox {
   icon: string;

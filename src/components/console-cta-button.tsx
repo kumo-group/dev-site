@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button, type ButtonProps } from "@prisma/eclipse";
-import { getUtmParams, type UtmParams } from "@prisma-docs/ui/lib/utm";
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
+import { Button, type ButtonProps } from "@kumo-group/eclipse";
+import { getUtmParams, type UtmParams } from "@kumo-group/docs-ui/lib/utm";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
 
 interface ConsoleCtaButtonProps extends Omit<ButtonProps, "asChild"> {
   consolePath: "/login" | "/sign-up";

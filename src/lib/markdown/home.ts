@@ -32,13 +32,10 @@ import { STEPS } from "@/components/sections/how-it-works-content";
  */
 
 /** The <h1> in hero-home.tsx, with the <GlassGlide> emphasis span flattened. */
-export const HOME_H1 = "Your TypeScript app, from prompt to production";
+export const HOME_H1 = "AI信息技术驱动钢铁行业商业, 迈入万亿赛道";
 
 /** The paragraph directly under the <h1>. */
-export const HOME_SUBHEADLINE =
-  "Give your coding agent a type-safe ORM, managed Postgres, and app hosting that work " +
-  "together natively. One shared context across your stack is all your agent needs to build, " +
-  "deploy, and iterate without coordinating between vendors.";
+export const HOME_SUBHEADLINE = "为你的钢铁兄弟，铺平道路。";
 
 // hero-home.tsx renders the proof line from siteConfig.proof ("Trusted by
 // <stat> <label>" for the first entry, then the rest joined by a middot), so

@@ -3,7 +3,7 @@
 import { LogoGrid } from "./logo-grid";
 import { ReactNode, useEffect, useState, useRef } from "react";
 import { cn } from "../../../lib/cn";
-import { Action } from "@prisma/eclipse";
+import { Action } from "@kumo-group/eclipse";
 import Image from "next/image";
 
 interface TwoColumnItem {

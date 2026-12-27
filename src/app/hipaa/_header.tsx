@@ -1,6 +1,6 @@
 "use client";
 
-import { useScrollThreshold } from "@prisma-docs/ui/hooks/use-scroll-threshold";
+import { useScrollThreshold } from "@kumo-group/docs-ui/hooks/use-scroll-threshold";
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
 import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { cn } from "@/lib/utils";

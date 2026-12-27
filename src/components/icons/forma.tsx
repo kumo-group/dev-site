@@ -8,7 +8,7 @@ type IconProps = SVGProps<SVGSVGElement>;
 // The Platform product glyphs live in the shared UI package so the blog's
 // navbar draws the same ones (client, 2026-11-25: "are these icons the same on
 // the home page as on the blog?").
-export { Code, Database, Server, Table } from "@prisma-docs/ui/components/forma-product-icons";
+export { Code, Database, Server, Table } from "@kumo-group/docs-ui/components/forma-product-icons";
 
 function base(props: IconProps) {
   return {

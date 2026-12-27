@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Badge, Card } from "@prisma/eclipse";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { Badge, Card } from "@kumo-group/eclipse";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 import { formatDate, formatTag } from "@/lib/format";
 

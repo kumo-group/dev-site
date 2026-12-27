@@ -393,3 +393,8 @@ Handle one category of pattern per batch. Replace package names first, then cros
 By default, exclude `content/**` from this sed workflow. Content belongs to the product phase and should be replaced or removed as an entire tree, not mechanically renamed.
 
 After each batch, record the actual grep/sed commands executed and any remaining matches.
+
+this site root url: https://dev.kumose.cc
+docs-site:  https://dev.kumose.cc/docs
+blogs:  https://dev.kumose.cc/blogs
+docs and blog site are extern links.

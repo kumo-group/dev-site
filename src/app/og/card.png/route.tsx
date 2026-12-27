@@ -1,6 +1,6 @@
 import { parseOgCardParams } from "@/lib/og-card";
-import { OG_HEIGHT, OG_WIDTH, KumoOgImage } from "@prisma-docs/ui/components/og-image";
-import { loadOgFonts } from "@prisma-docs/ui/lib/og-fonts";
+import { OG_HEIGHT, OG_WIDTH, KumoOgImage } from "@kumo-group/docs-ui/components/og-image";
+import { loadOgFonts } from "@kumo-group/docs-ui/lib/og-fonts";
 import { ImageResponse } from "next/og";
 
 /**

@@ -1,4 +1,4 @@
-import type { OgAccent } from "@prisma-docs/ui/components/og-image";
+import type { OgAccent } from "@kumo-group/docs-ui/components/og-image";
 import { SITE_NAME } from "@/lib/site-metadata";
 
 /**

@@ -6,9 +6,9 @@ import {
   MATURITY_LEVEL_LABELS,
   validateExtensionEntry,
   type ExtensionEntry,
-} from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
 import { EXTENSION_KINDS, type ExtensionKind } from "@/components/extensions/kinds";
-import { parseExtensionMarkdown, type MarkdownNode } from "@prisma-docs/ui/lib/extension-markdown";
+import { parseExtensionMarkdown, type MarkdownNode } from "@kumo-group/docs-ui/lib/extension-markdown";
 
 /** Path of the community registry inside the prisma/web repository. */
 export const COMMUNITY_REGISTRY_PATH = "packages/ui/src/data/extensions/community.json";

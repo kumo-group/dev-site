@@ -6,7 +6,7 @@ import { AGENT_MARKDOWN_PATHS, type AgentMarkdownPath } from "@/lib/agent-markdo
 import { markdownPageList, markdownPages, renderMarkdownDocument } from "@/lib/markdown-pages";
 
 const siteRoot = new URL("../../..", import.meta.url).pathname;
-const baseUrl = "https://www.prisma.io";
+const baseUrl = "https://dev.kumose.cc";
 
 /**
  * The component files that render each page's headings.

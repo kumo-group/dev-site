@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import {
   getComparisonMetadata,
   getComparisonOgImageUrl,

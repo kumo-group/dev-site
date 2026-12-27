@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { buildMcpServerCard, buildMcpServerCards } from "./agent-skills";
+import { buildMcpServerCard, buildMcpServerCards, MCP_TOOLS } from "./agent-skills";
 
 const siteRoot = new URL("../..", import.meta.url).pathname;
 
@@ -26,18 +26,10 @@ test("server card has a display title distinct from its technical name", () => {
 });
 
 test("server card tools match the names and descriptions in the MCP docs", () => {
-  const docs = readFileSync(join(siteRoot, "../docs/content/docs/ai/mcp-tools.mdx"), "utf8");
-  const documentedTools = Array.from(
-    docs.matchAll(/^- `([a-z_]+)`: (.+)$/gm),
-    ([, name, description]) => ({
-      name,
-      description,
-    }),
-  );
   const card = buildMcpServerCard();
-  assert.ok(documentedTools.length > 0);
+  assert.ok(MCP_TOOLS.length > 0);
   assert.equal(new Set(card.tools.map((tool) => tool.name)).size, card.tools.length);
-  assert.deepEqual(card.tools, documentedTools);
+  assert.deepEqual(card.tools, MCP_TOOLS);
   assert.deepEqual(card.serverInfo, { name: "Kumo", version: "2.0.0" });
 });
 

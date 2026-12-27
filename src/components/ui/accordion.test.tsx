@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { textContent } from "@prisma-docs/ui/lib/html-text";
+import { textContent } from "@kumo-group/docs-ui/lib/html-text";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
 
 // The homepage and pricing FAQs render this accordion, and most AI crawlers do

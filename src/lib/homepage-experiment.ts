@@ -15,7 +15,7 @@
  * The page reported the variant to PostHog as a `$feature_flag_called` event
  * for `FLAG_KEY` (see `ExperimentExposure`). That is the event PostHog
  * experiments read, and it is also what `recordExperimentExposure` in
- * `@prisma-docs/ui/lib/experiments` stores, so Console sign-up links carried
+ * `@kumo-group/docs-ui/lib/experiments` stores, so Console sign-up links carried
  * `exp_<FLAG_KEY>=<variant>` and the Console could credit the signup. With the
  * test ended, that module lists `FLAG_KEY` as retired and drops it from links.
  *
@@ -25,15 +25,8 @@
 
 export const FLAG_KEY = "homepage-hero-infra";
 
-/**
- * Off in a Composer build (`COMPOSER_BUILD=1`, inlined by
- * composer/next-config.mjs): the Composer gateway caches HTML by URL alone and
- * never caches a response that sets a cookie (composer/gateway/cache.ts). The
- * proxy skips assignment and the homepage skips its exposure report on this
- * one condition, so an unassigned visit is never counted as `control`.
- */
 export function isExperimentEnabled() {
-  return process.env.COMPOSER_BUILD !== "1";
+  return true;
 }
 
 export const VARIANTS = ["control", "test"] as const;
@@ -41,8 +34,7 @@ export type Variant = (typeof VARIANTS)[number];
 
 /**
  * Holds the variant label only: no identifier, nothing about the visitor. Not
- * HttpOnly: the page reads it to label analytics events with the version the
- * visitor was shown (see `labelHomepageEvent`).
+ * HttpOnly: the page reads it to remember the version the visitor was shown.
  */
 export const COOKIE_NAME = "prisma_home_hero";
 /**

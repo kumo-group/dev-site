@@ -5,7 +5,7 @@ import {
   CodeBlockTabs,
   CodeBlockTabsList,
   CodeBlockTabsTrigger,
-} from "@prisma/eclipse";
+} from "@kumo-group/eclipse";
 import {
   Accordion,
   AccordionContent,

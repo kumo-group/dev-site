@@ -2,8 +2,8 @@
 import type { ComponentProps } from "react";
 import { Search } from "lucide-react";
 import { useSearchContext } from "@fumadocs/base-ui/contexts/search";
-import { cn } from "@prisma-docs/ui/lib/cn";
-import { Button } from "@prisma/eclipse";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
+import { Button } from "@kumo-group/eclipse";
 
 export function LargeSearchToggle({ className, onClick, ...props }: ComponentProps<"button">) {
   const { setOpenSearch } = useSearchContext();

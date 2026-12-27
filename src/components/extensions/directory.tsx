@@ -15,7 +15,7 @@ import {
   getDatabaseLabel,
   getListedDatabases,
   type ExtensionEntry,
-} from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
 import { byDownloads } from "@/lib/extensions/featured-picks";
 import { eclipseButton } from "./eclipse-button";
 import { ExtensionCard, LINK_UNDERLINE } from "./extension-card";

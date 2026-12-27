@@ -1,6 +1,6 @@
 "use client";
 
-import database3DImage from "@prisma-docs/ui/assets/brand/database-3d.webp";
+import database3DImage from "@kumo-group/docs-ui/assets/brand/database-3d.webp";
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";

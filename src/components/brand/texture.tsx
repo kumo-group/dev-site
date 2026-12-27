@@ -1,4 +1,4 @@
-import { BrandGrain } from "@prisma-docs/ui/components/brand-grain";
+import { BrandGrain } from "@kumo-group/docs-ui/components/brand-grain";
 import { cn } from "@/lib/utils";
 
 type TextureProps = {

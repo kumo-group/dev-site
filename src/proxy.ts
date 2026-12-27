@@ -184,9 +184,6 @@ function agentMarkdown(request: NextRequest) {
  * cacheable: the proxy runs in front of the CDN cache and picks which cached
  * page to serve, so no page reads the cookie and neither turns dynamic.
  *
- * Off in a Composer build (see `isExperimentEnabled`): there `/` stays the
- * current homepage, cacheable, with no cookie. Moving homepage traffic to
- * Composer during the test needs a cache key on the cookie first.
  */
 function homepageExperiment(request: NextRequest) {
   if (!isExperimentEnabled()) return passThrough(request);

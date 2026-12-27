@@ -1,4 +1,4 @@
-import { isDatabase, isMiddleware, type ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import { isDatabase, isMiddleware, type ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 
 export type UsageSnippet = { title: string; file: string; code: string };
 

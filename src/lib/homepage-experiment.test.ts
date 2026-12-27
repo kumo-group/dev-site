@@ -13,7 +13,6 @@ import {
   TEST_PATH_PREFIX,
 } from "./homepage-experiment";
 import {
-  labelHomepageEvent,
   readHomepageVariant,
   rememberHomepageVariant,
   variantFromCookies,
@@ -152,19 +151,8 @@ test("?ab= accepts only its own four values, never an inherited key", () => {
   }
 });
 
-test("the experiment is off in a Composer build and on everywhere else", () => {
-  const before = process.env.COMPOSER_BUILD;
-  try {
-    delete process.env.COMPOSER_BUILD;
-    assert.equal(isExperimentEnabled(), true);
-    process.env.COMPOSER_BUILD = "0";
-    assert.equal(isExperimentEnabled(), true);
-    process.env.COMPOSER_BUILD = "1";
-    assert.equal(isExperimentEnabled(), false);
-  } finally {
-    if (before === undefined) delete process.env.COMPOSER_BUILD;
-    else process.env.COMPOSER_BUILD = before;
-  }
+test("the experiment stays enabled on this independent site", () => {
+  assert.equal(isExperimentEnabled(), true);
 });
 
 function withWindow(cookie: string, run: () => void) {
@@ -205,59 +193,3 @@ test("only the cookie values the proxy writes are read", () => {
   }
 });
 
-test("every event carries the proxy's version, not posthog-js's own", () => {
-  // posthog-js stamps its own evaluation of the flag; ours replaces it.
-  const click = {
-    event: "site:cta_clicked",
-    properties: { cta_location: "hero_b_compute", "$feature/homepage-hero-infra": "control" },
-  };
-  assert.deepEqual(labelHomepageEvent(click, "test"), {
-    event: "site:cta_clicked",
-    properties: { cta_location: "hero_b_compute", "$feature/homepage-hero-infra": "test" },
-  });
-  assert.equal(click.properties["$feature/homepage-hero-infra"], "control", "input untouched");
-
-  // No known version: the SDK's guess is removed, not kept.
-  assert.deepEqual(
-    labelHomepageEvent(
-      {
-        event: "$pageview",
-        properties: {
-          "$feature/homepage-hero-infra": "test",
-          "$feature/other-flag": true,
-          $active_feature_flags: ["homepage-hero-infra", "other-flag"],
-        },
-      },
-      null,
-    ),
-    {
-      event: "$pageview",
-      properties: { "$feature/other-flag": true, $active_feature_flags: ["other-flag"] },
-    },
-  );
-
-  // An event without properties still gets the label.
-  assert.deepEqual(labelHomepageEvent({ event: "site:command_copied" }, "control"), {
-    event: "site:command_copied",
-    properties: { "$feature/homepage-hero-infra": "control" },
-  });
-});
-
-test("an exposure for this flag can only carry the proxy's version", () => {
-  const exposure = (response: string) => ({
-    event: "$feature_flag_called",
-    properties: { $feature_flag: "homepage-hero-infra", $feature_flag_response: response },
-  });
-  assert.equal(
-    labelHomepageEvent(exposure("control"), "test")?.properties.$feature_flag_response,
-    "test",
-  );
-  assert.equal(labelHomepageEvent(exposure("test"), null), null, "dropped without a version");
-
-  // Another flag's exposure is left alone.
-  const other = {
-    event: "$feature_flag_called",
-    properties: { $feature_flag: "other-flag", $feature_flag_response: "b" },
-  };
-  assert.equal(labelHomepageEvent(other, null)?.properties.$feature_flag_response, "b");
-});

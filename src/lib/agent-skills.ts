@@ -472,7 +472,7 @@ export function buildMcpServerCard(baseUrl = getBaseUrl()) {
       },
       {
         src: `${baseUrl}/apple-icon.png`,
-        sizes: ["180x180"],
+        sizes: ["264x264"],
         mimeType: "image/png",
       },
     ],

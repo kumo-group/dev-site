@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ListPlus, Puzzle } from "lucide-react";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
-import { extensions } from "@prisma-docs/ui/data/extensions";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
+import { extensions } from "@kumo-group/docs-ui/data/extensions";
 import {
   UTILITY_HEADER_ACTION,
   UTILITY_HEADER_ARROW,

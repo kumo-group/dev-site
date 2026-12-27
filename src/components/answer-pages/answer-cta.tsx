@@ -1,7 +1,7 @@
 "use client";
 
 import { NightSky } from "@/components/brand/night-sky";
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
 import { DeferredVideo } from "@/components/brand/deferred-video";
 import { GlassPrismSpin } from "@/components/brand/glass-prism-spin";
 import { Texture } from "@/components/brand/texture";

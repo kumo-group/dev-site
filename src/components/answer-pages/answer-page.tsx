@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ChevronDown, Clock, Text as TextIcon } from "lucide-react";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import {
   Accordion,
   AccordionContent,
@@ -35,7 +35,7 @@ import { getAnswerAuthorImage } from "@/lib/answer-authors";
 
 // The docs' code face, so guide code blocks match apps/docs.
 const monaSansMono = localFont({
-  src: "../../../../../packages/eclipse/src/static/fonts/MonaSansMonoVF.woff2",
+  src: "../../../node_modules/@kumo-group/eclipse/dist/static/fonts/MonaSansMonoVF.woff2",
   variable: "--font-code",
   display: "swap",
   weight: "200 900",

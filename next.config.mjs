@@ -1,51 +1,16 @@
-import { securityHeaders } from "../../packages/ui/security-headers.mjs";
-import { composerBuild, composerNextConfig } from "../../composer/next-config.mjs";
+import { securityHeaders } from "./security-headers.mjs";
 import { createMDX } from "fumadocs-mdx/next";
-import { fileURLToPath } from "node:url";
 import { mcpOAuthDiscoveryRewrites } from "./src/lib/mcp-oauth-discovery.mjs";
 
 const withMDX = createMDX();
-
-const DOCS_ORIGIN = process.env.NEXT_DOCS_ORIGIN || "https://docs.prisma.io";
-const DOCS_ORIGIN_HOST = (() => {
-  try {
-    return new URL(DOCS_ORIGIN).hostname;
-  } catch {
-    return "docs.prisma.io";
-  }
-})();
-
-const BLOG_ORIGIN = process.env.NEXT_BLOG_ORIGIN || "https://blog.prisma.io";
-const BLOG_ORIGIN_HOST = (() => {
-  try {
-    return new URL(BLOG_ORIGIN).hostname;
-  } catch {
-    return "blog.prisma.io";
-  }
-})();
 
 const imageRemoteHostnames = [
   "cdn.sanity.io",
   "prisma.io",
   "www.prisma.io",
-  DOCS_ORIGIN_HOST,
-  BLOG_ORIGIN_HOST,
+  "dev.kumose.cc",
+  "kumose.cc",
 ];
-
-if (
-  process.env.NODE_ENV === "production" &&
-  !composerBuild &&
-  (!process.env.NEXT_DOCS_ORIGIN || !process.env.NEXT_BLOG_ORIGIN)
-) {
-  throw new Error(
-    [
-      !process.env.NEXT_DOCS_ORIGIN && "DOCS_ORIGIN is required in production",
-      !process.env.NEXT_BLOG_ORIGIN && "BLOG_ORIGIN is required in production",
-    ]
-      .filter(Boolean)
-      .join("; "),
-  );
-}
 
 /**
  * The marketing pages that also have a Markdown rendition. Mirrors
@@ -147,23 +112,18 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "localhost,127.0.0
 /** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
-  ...composerNextConfig,
-  ...(composerBuild
-    ? { cacheHandler: fileURLToPath(new URL("../../composer/next-cache.cjs", import.meta.url)) }
-    : {}),
   reactCompiler: true,
   assetPrefix: "/site-static",
   allowedDevOrigins,
   reactStrictMode: true,
   images: {
-    ...(composerBuild ? { customCacheHandler: true } : {}),
     unoptimized: false,
     remotePatterns: imageRemoteHostnames.map((hostname) => ({
       protocol: "https",
       hostname,
     })),
   },
-  transpilePackages: ["@prisma/eclipse"],
+  transpilePackages: ["@kumo-group/eclipse", "@kumo-group/docs-ui"],
   async redirects() {
     return [
       // Previously configured only in the Vercel dashboard. Export these so
@@ -171,19 +131,19 @@ const config = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "prisma.io" }],
-        destination: "https://www.prisma.io/:path*",
+        destination: "https://dev.kumose.cc/:path*",
         permanent: true,
       },
       {
         source: "/",
         has: [{ type: "host", value: "docs.prisma.io" }],
-        destination: "https://www.prisma.io/docs",
+        destination: "https://dev.kumose.cc/docs",
         permanent: true,
       },
       {
         source: "/",
         has: [{ type: "host", value: "blog.prisma.io" }],
-        destination: "https://www.prisma.io/blog",
+        destination: "https://dev.kumose.cc/blog",
         permanent: false,
       },
       // ChatGPT ads landing pages (src/app/lp): noindex, linked only from the
@@ -491,8 +451,10 @@ const config = {
       // The partner page became the Kumo Affiliate Program at /affiliates.
       { source: "/programs/partners", destination: "/affiliates", permanent: true },
       { source: "/oss-friends", destination: "/programs/oss-friends", permanent: true },
-      // Template gallery renamed to /apps.
-      { source: "/templates", destination: "/apps", permanent: true },
+      // The Compute template gallery lived at /templates, then /apps.
+      { source: "/templates", destination: "/compute", permanent: true },
+      { source: "/apps", destination: "/compute", permanent: true },
+      { source: "/apps/:path*", destination: "/compute", permanent: true },
       // ORM feature marketing absorbed by the new /orm product page.
       { source: "/client", destination: "/orm", permanent: true },
       { source: "/typedsql", destination: "/orm", permanent: true },
@@ -505,7 +467,7 @@ const config = {
             value: "prisma.studio",
           },
         ],
-        destination: "https://www.prisma.io/studio",
+        destination: "https://dev.kumose.cc/studio",
         permanent: true,
       },
       {
@@ -516,7 +478,7 @@ const config = {
             value: "prismagraphql.com",
           },
         ],
-        destination: "https://www.prisma.io/:path*",
+        destination: "https://dev.kumose.cc/:path*",
         permanent: true,
       },
       // The www. variants are separate entries on purpose: a host value is
@@ -531,7 +493,7 @@ const config = {
             value: "www.prismagraphql.com",
           },
         ],
-        destination: "https://www.prisma.io/:path*",
+        destination: "https://dev.kumose.cc/:path*",
         permanent: true,
       },
       {
@@ -542,7 +504,7 @@ const config = {
             value: "prisma.sh",
           },
         ],
-        destination: "https://www.prisma.io/:path*",
+        destination: "https://dev.kumose.cc/:path*",
         permanent: true,
       },
       {
@@ -553,7 +515,7 @@ const config = {
             value: "www.prisma.sh",
           },
         ],
-        destination: "https://www.prisma.io/:path*",
+        destination: "https://dev.kumose.cc/:path*",
         permanent: true,
       },
       {
@@ -564,7 +526,7 @@ const config = {
             value: "jobs.prisma.io",
           },
         ],
-        destination: "https://www.prisma.io/careers",
+        destination: "https://dev.kumose.cc/careers",
         permanent: true,
       },
       {
@@ -575,7 +537,7 @@ const config = {
             value: "careers.prisma.io",
           },
         ],
-        destination: "https://www.prisma.io/careers",
+        destination: "https://dev.kumose.cc/careers",
         permanent: true,
       },
       {
@@ -586,7 +548,7 @@ const config = {
             value: "dataguide.prisma.io",
           },
         ],
-        destination: "https://www.prisma.io/dataguide",
+        destination: "https://dev.kumose.cc/dataguide",
         permanent: true,
       },
       {
@@ -608,34 +570,34 @@ const config = {
       {
         permanent: true,
         source: "/blog/introduction-to-databases-jmt9jwidtc2a",
-        destination: "https://www.prisma.io/dataguide/intro/what-are-databases",
+        destination: "https://dev.kumose.cc/dataguide/intro/what-are-databases",
       },
       {
         permanent: true,
         source: "/blog/comparison-of-database-models-1iz9u29nwn37",
-        destination: "https://www.prisma.io/dataguide/intro/comparing-database-types",
+        destination: "https://dev.kumose.cc/dataguide/intro/comparing-database-types",
       },
       {
         permanent: true,
         source: "/blog/comparing-sql-query-builders-and-orms-dkuixe3aa5a2",
         destination:
-          "https://www.prisma.io/dataguide/types/relational/comparing-sql-query-builders-and-orms",
+          "https://dev.kumose.cc/dataguide/types/relational/comparing-sql-query-builders-and-orms",
       },
       {
         permanent: true,
         source: "/tutorials/postgres-why-choose-postgres-db08",
-        destination: "https://www.prisma.io/dataguide/postgresql/benefits-of-postgresql",
+        destination: "https://dev.kumose.cc/dataguide/postgresql/benefits-of-postgresql",
       },
       {
         permanent: true,
         source: "/blog/ways-to-host-postgresql-w0xrhqqgp4zp",
-        destination: "https://www.prisma.io/dataguide/postgresql/5-ways-to-host-postgresql",
+        destination: "https://dev.kumose.cc/dataguide/postgresql/5-ways-to-host-postgresql",
       },
       {
         permanent: true,
         source: "/tutorials/postgres-connecting-to-databases-db05",
         destination:
-          "https://www.prisma.io/dataguide/postgresql/connecting-to-postgresql-databases",
+          "https://dev.kumose.cc/dataguide/postgresql/connecting-to-postgresql-databases",
       },
       {
         permanent: true,
@@ -647,17 +609,17 @@ const config = {
         permanent: true,
         source: "/tutorials/postgres-create-databases-and-tables-db01",
         destination:
-          "https://www.prisma.io/dataguide/postgresql/create-and-delete-databases-and-tables",
+          "https://dev.kumose.cc/dataguide/postgresql/create-and-delete-databases-and-tables",
       },
       {
         permanent: true,
         source: "/tutorials/postgres-introduction-to-data-types-db02",
-        destination: "https://www.prisma.io/dataguide/postgresql/introduction-to-data-types",
+        destination: "https://dev.kumose.cc/dataguide/postgresql/introduction-to-data-types",
       },
       {
         permanent: true,
         source: "/tutorials/postgres-introduction-to-column-and-table-constraints-db03",
-        destination: "https://www.prisma.io/dataguide/postgresql/column-and-table-constraints",
+        destination: "https://dev.kumose.cc/dataguide/postgresql/column-and-table-constraints",
       },
       {
         permanent: true,
@@ -706,7 +668,7 @@ const config = {
       {
         permanent: true,
         source: "/with-db-microservices",
-        destination: "https://www.prisma.io",
+        destination: "https://dev.kumose.cc",
       },
       {
         permanent: true,
@@ -772,7 +734,7 @@ const config = {
         permanent: true,
         source: "/blog/heroku-integration-homihof6eifi",
         destination:
-          "https://www.prisma.io/docs/orm/v7/prisma-client/deployment/traditional/deploy-to-heroku",
+          "https://dev.kumose.cc/docs/orm/v7/prisma-client/deployment/traditional/deploy-to-heroku",
       },
       {
         permanent: true,
@@ -787,7 +749,7 @@ const config = {
       {
         permanent: true,
         source: "/blog/introducing-prisma-1ff423fd629e",
-        destination: "https://www.prisma.io/blog/announcing-prisma-2-n0v98rzc8br1",
+        destination: "https://dev.kumose.cc/blog/announcing-prisma-2-n0v98rzc8br1",
       },
       {
         permanent: true,
@@ -948,43 +910,42 @@ const config = {
       {
         permanent: true,
         source: "/blog/build-a-video-processing-pipeline",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
       {
         permanent: true,
         source: "/blog/build-real-time-durable-workflows-with-pulse-and-inngest",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
       {
         permanent: true,
         source: "/blog/increased-security-static-ip-support-prisma-pulse",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
       {
         permanent: true,
         source: "/blog/prisma-pulse-introducing-delivery-guarantees-for-database-change-events",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
       {
         permanent: true,
         source: "/blog/introducing-pulse-jtu4UPC8ujy4",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
       {
         permanent: true,
         source: "/blog/build-a-real-time-app-with-nextjs-socketio-and-prisma-postgres",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
       {
         permanent: true,
         source: "/blog/prisma-pulse-in-general-availability",
-        destination: "https://www.prisma.io/docs/postgres",
+        destination: "https://dev.kumose.cc/docs/postgres",
       },
     ];
   },
 
   async rewrites() {
-    const crossZone = (rule) => !composerBuild || !/^\/(docs|blog)(?:[/:.-]|$)/.test(rule.source);
     return {
       beforeFiles: [
         {
@@ -994,25 +955,6 @@ const config = {
         {
           source: "/sitemap-site",
           destination: "/sitemap-site.xml",
-        },
-        {
-          source: "/docs/:path*.mdx",
-          destination: `${DOCS_ORIGIN}/docs/:path*.mdx`,
-          missing: [{ type: "host", value: DOCS_ORIGIN_HOST }],
-        },
-        // Blog markdown renditions must be forwarded to the blog zone before
-        // the bare /:path*.mdx rule below captures them and rewrites into the
-        // site app's stub llms.mdx route, which always 404s. The .md variant
-        // matches docs, whose Link headers advertise the .md suffix to agents.
-        {
-          source: "/blog/:path*.mdx",
-          destination: `${BLOG_ORIGIN}/blog/:path*.mdx`,
-          missing: [{ type: "host", value: BLOG_ORIGIN_HOST }],
-        },
-        {
-          source: "/blog/:path*.md",
-          destination: `${BLOG_ORIGIN}/blog/:path*.md`,
-          missing: [{ type: "host", value: BLOG_ORIGIN_HOST }],
         },
         {
           source: "/:path*.mdx",
@@ -1057,53 +999,17 @@ const config = {
           ],
           destination: "https://accelerate-speed-test.vercel.app/:path*",
         },
-
-        // Proxy canonical docs path to docs infrastructure
-        {
-          source: "/docs",
-          destination: `${DOCS_ORIGIN}/docs`,
-          missing: [{ type: "host", value: DOCS_ORIGIN_HOST }],
-        },
-        {
-          source: "/docs/:any*",
-          destination: `${DOCS_ORIGIN}/docs/:any*`,
-          missing: [{ type: "host", value: DOCS_ORIGIN_HOST }],
-        },
-        {
-          source: "/docs-static/:path*",
-          destination: `${DOCS_ORIGIN}/docs-static/:path*`,
-          missing: [{ type: "host", value: DOCS_ORIGIN_HOST }],
-        },
-
-        // Proxy canonical blog path to blog infrastructure
-        {
-          source: "/blog",
-          destination: `${BLOG_ORIGIN}/blog`,
-          missing: [{ type: "host", value: BLOG_ORIGIN_HOST }],
-        },
-        {
-          source: "/blog/:any*",
-          destination: `${BLOG_ORIGIN}/blog/:any*`,
-          missing: [{ type: "host", value: BLOG_ORIGIN_HOST }],
-        },
-        {
-          source: "/blog-static/:path*",
-          destination: `${BLOG_ORIGIN}/blog-static/:path*`,
-          missing: [{ type: "host", value: BLOG_ORIGIN_HOST }],
-        },
-      ].filter(crossZone),
+      ],
       afterFiles: [
         // Markdown renditions of the marketing pages: /orm.md, /pricing.md,
         // /index.md for the homepage, and so on, all handled by
         // src/app/llms.mdx/[[...slug]]/route.ts.
         //
-        // This lives in afterFiles, not beforeFiles, for two reasons. Filesystem
-        // routes are matched first, so the site's hand-written Markdown
-        // responders (/changelog.md, /skill.md, /.well-known/agent-skills/
-        // prisma/SKILL.md) keep serving themselves instead of being swallowed
-        // by the catch-all. And the /docs/:any* and /blog/:any* zone forwards
-        // in beforeFiles above have already claimed /docs/*.md and /blog/*.md,
-        // so those keep going to the zones that render them.
+        // This lives in afterFiles, not beforeFiles, so filesystem routes are
+        // matched first and the site's hand-written Markdown responders
+        // (/changelog.md, /skill.md, /.well-known/agent-skills/prisma/SKILL.md)
+        // keep serving themselves instead of being swallowed by the catch-all.
+        // /docs and /blog are other apps; Caddy routes those paths.
         {
           source: "/:path*.md",
           destination: "/llms.mdx/:path*",

@@ -1,4 +1,4 @@
-import robotImage from "@prisma-docs/ui/assets/brand/robot.webp";
+import robotImage from "@kumo-group/docs-ui/assets/brand/robot.webp";
 import { Database, Layers, Repeat } from "@/components/icons/forma";
 import { IconTile } from "@/components/brand/icon-tile";
 import { NightSky } from "@/components/brand/night-sky";

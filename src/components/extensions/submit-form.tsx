@@ -10,8 +10,8 @@ import {
   MATURITY_LEVEL_LABELS,
   MATURITY_LEVEL_SUMMARIES,
   getDatabaseLabel,
-} from "@prisma-docs/ui/data/extensions";
-import type { ExtensionEntry, MaturityLevel } from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
+import type { ExtensionEntry, MaturityLevel } from "@kumo-group/docs-ui/data/extensions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

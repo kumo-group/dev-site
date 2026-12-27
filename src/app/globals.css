@@ -1,15 +1,15 @@
 @import "tailwindcss";
-@import "@prisma-docs/ui/brand-texture.css";
+@import "@kumo-group/docs-ui/brand-texture.css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @plugin "@tailwindcss/typography";
-/* The site doesn't import @prisma-docs/ui/styles, so Tailwind doesn't scan that
+/* The site doesn't import @kumo-group/docs-ui/styles, so Tailwind doesn't scan that
    package on its own; these pull in the classes of the header's brand menu and
    the footer's theme switch. */
-@source "../../../../packages/ui/src/components/prisma-logo-menu.tsx";
-@source "../../../../packages/ui/src/components/theme-toggle.tsx";
+@source "../../node_modules/@kumo-group/docs-ui/dist/components/kumo-logo-menu.js";
+@source "../../node_modules/@kumo-group/docs-ui/dist/components/theme-toggle.js";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -774,7 +774,7 @@
 /* Page, band, card, raised and text are copied from Eclipse's dark values, which
    the docs and the blog use. The scale is written out in four places, so change
    all of them: here, packages/eclipse/src/styles/globals.css, and in packages/ui
-   src/styles/eclipse.css and src/components/prisma-logo-menu.tsx. The border is stronger than Eclipse's #2a2a2a on purpose, because here it
+   src/styles/eclipse.css and src/components/kumo-logo-menu.tsx. The border is stronger than Eclipse's #2a2a2a on purpose, because here it
    separates whole sections. */
 .dark {
   --background: #0f0f0f;

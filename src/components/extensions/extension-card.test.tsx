@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 import { ExtensionCard } from "./extension-card";
 import { FeaturedExtensions } from "./featured";
 

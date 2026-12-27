@@ -27,7 +27,7 @@ test("noindex pages in the app tree are flagged, indexable ones are not", async 
 
   for (const pathname of [
     "/brand/comparison",
-    "/brand/prisms",
+    "/brand/kumo",
     "/brand/rays",
     "/demo/thank-you",
     "/demo/calculator-options",

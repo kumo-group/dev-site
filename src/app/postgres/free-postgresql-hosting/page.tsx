@@ -1,4 +1,4 @@
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { createBreadcrumbStructuredData, createFaqStructuredData } from "@/lib/structured-data";
 import {

@@ -14,7 +14,7 @@ export type InstallCommand = { manager: string; command: string; tokens: CodeTok
  * The install command for each package manager, as Eclipse's package-manager
  * code block (eclipse.prisma.io/docs/components/code#package-managers): a tab
  * per manager with the terminal icon, then the command after an unselectable
- * `$` with a copy button. Eclipse's TabbedCodeBlock isn't in @prisma/eclipse
+ * `$` with a copy button. Eclipse's TabbedCodeBlock isn't in @kumo-group/eclipse
  * yet, so its markup and classes are copied here, on the site's tokens. The
  * commands arrive highlighted from the server.
  */

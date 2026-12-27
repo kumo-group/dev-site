@@ -3,8 +3,8 @@
 import { useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Action } from "@prisma/eclipse";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { Action } from "@kumo-group/eclipse";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 interface CardData {
   id: string;

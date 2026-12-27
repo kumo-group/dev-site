@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@prisma/eclipse";
+} from "@kumo-group/eclipse";
 import React from "react";
 import { BOARD_ID } from "../constants";
 

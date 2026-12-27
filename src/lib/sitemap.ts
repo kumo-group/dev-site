@@ -2,8 +2,7 @@ import path from "node:path";
 import { changelogSource } from "@/lib/changelog-source";
 import { getBaseUrl } from "@/lib/url";
 import { isLandingPath } from "@/lib/landing-routes";
-import { extensions } from "@prisma-docs/ui/data/extensions";
-import { loadTemplates } from "@/app/apps/_lib/manifest";
+import { extensions } from "@kumo-group/docs-ui/data/extensions";
 import { getAnswerEntries } from "./answer-page-content";
 import { getDataguideSitemapPaths } from "./sitemap-dataguide";
 import { getGitFileDates, getRouteLastModified } from "./sitemap-lastmod";
@@ -56,15 +55,9 @@ function getEntryMetadata(pathname: string): Omit<SitemapEntry, "url"> {
 /** Generate sitemap entries for all public pages in the site app. */
 export async function getSiteSitemapEntries(baseUrl = getBaseUrl()): Promise<SitemapEntry[]> {
   const answers = getAnswerEntries();
-  const [pageRoutes, changelogPages, templates] = await Promise.all([
+  const [pageRoutes, changelogPages] = await Promise.all([
     collectPageRoutes(APP_DIRECTORY),
     changelogSource.getPages(),
-    // The app pages come from the Compute template manifest; an unreachable
-    // manifest at build time leaves them out rather than failing the sitemap.
-    // Read it once, at build: a revalidating read would make Next rebuild this
-    // sitemap on the server, where there is no git history for the TSX route
-    // dates below.
-    loadTemplates("build"),
   ]);
 
   // TSX routes have no frontmatter date: use the last commit that changed the
@@ -105,7 +98,6 @@ export async function getSiteSitemapEntries(baseUrl = getBaseUrl()): Promise<Sit
         .map((route) => route.pathname),
       ...changelogPages.map((page) => page.url),
       ...extensions.map((entry) => `/extensions/${entry.slug}`),
-      ...templates.map((template) => template.pagePath),
       ...answers.map((entry) => entry.url),
     ]),
   ];
@@ -117,7 +109,6 @@ export async function getSiteSitemapEntries(baseUrl = getBaseUrl()): Promise<Sit
       lastModified:
         answers.find((entry) => entry.url === pathname)?.data.updatedAt ??
         changelogLastModMap.get(pathname) ??
-        templates.find((template) => template.pagePath === pathname)?.publishedAt ??
         pageLastModMap.get(pathname),
       ...getEntryMetadata(pathname),
     }));

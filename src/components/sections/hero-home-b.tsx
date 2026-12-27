@@ -1,7 +1,7 @@
-import cpu3DImage from "@prisma-docs/ui/assets/brand/cpu-3d.webp";
+import cpu3DImage from "@kumo-group/docs-ui/assets/brand/cpu-3d.webp";
 // The database render with its bands reordered to cyan, yellow, coral from
 // the top, so it matches the chip render beside it.
-import database3DImage from "@prisma-docs/ui/assets/brand/database-3d-cyan-top.webp";
+import database3DImage from "@kumo-group/docs-ui/assets/brand/database-3d-cyan-top.webp";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Github } from "@/components/icons/forma";

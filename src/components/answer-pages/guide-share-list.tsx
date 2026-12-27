@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import { Check, Link2 } from "lucide-react";
-import { shareSocials } from "@prisma-docs/ui/data/footer";
-import { FontAwesomeScript } from "@prisma-docs/ui/components/fontawesome-web";
+import { shareSocials } from "@kumo-group/docs-ui/data/footer";
+import { FontAwesomeScript } from "@kumo-group/docs-ui/components/fontawesome-web";
 import { cn } from "@/lib/utils";
 
 /**
  * The guide's share links for the right-hand rail, the same as the blog's
  * BlogShareList (apps/blog/src/components/BlogShare.tsx): 14px muted rows with
  * the same Font Awesome brand icons, full ink on hover. Those icons come from
- * the web kit the blog loads (`FontAwesomeScript` in @prisma-docs/ui); the
+ * the web kit the blog loads (`FontAwesomeScript` in @kumo-group/docs-ui); the
  * site's own kit has no brand icons, so this list loads the web kit too.
  *
  * Unlike the blog, the page URL and the text are URI-encoded, so a

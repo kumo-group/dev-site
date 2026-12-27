@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import {
   extensions,
   getExtensionBySlug,
   isDatabase,
   isMiddleware,
-} from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
 import {
   UTILITY_HEADER_ACTION,
   UTILITY_HEADER_ARROW,

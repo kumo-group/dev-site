@@ -1,4 +1,4 @@
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { createFaqStructuredData } from "@/lib/structured-data";
 import { getBaseUrl } from "@/lib/url";
@@ -108,7 +108,7 @@ function buildStructuredData() {
       "@id": `${base}/#organization`,
       name: "Kumo",
       url: base,
-      logo: `@prisma-docs/ui/assets/brand/logo/full-color.svg`,
+      logo: `@kumo-group/docs-ui/assets/brand/logo/full-color.svg`,
       sameAs: ["https://github.com/prisma", "https://x.com/prisma"],
     },
   ];

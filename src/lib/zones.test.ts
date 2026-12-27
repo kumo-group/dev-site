@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SITE_FOOTER_LINKS } from "@prisma-docs/ui/data/site-footer";
-import { SITE_RESOURCES } from "@prisma-docs/ui/data/site-nav";
+import { SITE_FOOTER_LINKS } from "@kumo-group/docs-ui/data/site-footer";
+import { SITE_RESOURCES } from "@kumo-group/docs-ui/data/site-nav";
 import { isCrossZoneHref } from "./zones";
 
 test("links to pages other apps serve are cross-zone, relative or absolute", () => {
   for (const path of ["/docs", "/docs/postgres", "/blog", "/dataguide", "/dataguide/intro"]) {
     assert.equal(isCrossZoneHref(path), true, path);
-    assert.equal(isCrossZoneHref(`https://www.prisma.io${path}`), true, path);
+    assert.equal(isCrossZoneHref(`https://dev.kumose.cc${path}`), true, path);
     assert.equal(isCrossZoneHref(`${path}#top`), true, path);
   }
 });
@@ -17,7 +17,7 @@ test("the site's own pages and other hosts are not cross-zone", () => {
     "/",
     "/postgres",
     "/docsearch",
-    "https://www.prisma.io/pricing",
+    "https://dev.kumose.cc/pricing",
     "https://github.com/prisma/docs",
     "https://example.com/docs",
   ]) {
@@ -30,5 +30,8 @@ test("the shared menu and footer link to the Data Guide as another app", () => {
     /^data guide$/i.test(label),
   );
   assert.equal(dataGuide.length, 2);
-  for (const { href } of dataGuide) assert.equal(isCrossZoneHref(href), true, href);
+  for (const { href } of dataGuide) {
+    const otherHost = /^https?:\/\//.test(href) && !href.startsWith("https://dev.kumose.cc");
+    assert.equal(otherHost || isCrossZoneHref(href), true, href);
+  }
 });

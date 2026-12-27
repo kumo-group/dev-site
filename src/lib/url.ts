@@ -1,9 +1,10 @@
 /**
- * Returns the base URL for the site (e.g. https://www.prisma.io).
+ * Returns the public origin of the developer site.
  * Used for canonical URLs, OpenGraph, and sitemaps.
+ * Keep the origin separate from any path prefix.
  */
 export function getBaseUrl(): string {
-  const configuredBaseUrl = process.env.NEXT_PUBLIC_PRISMA_URL?.trim();
+  const configuredBaseUrl = process.env.NEXT_PUBLIC_SITE_ORIGIN?.trim();
 
   if (configuredBaseUrl) {
     try {
@@ -20,7 +21,7 @@ export function getBaseUrl(): string {
   }
 
   if (process.env.NODE_ENV === "production") {
-    return "https://www.prisma.io";
+    return "https://dev.kumose.cc";
   }
 
   return (

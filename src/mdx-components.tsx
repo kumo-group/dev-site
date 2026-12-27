@@ -23,7 +23,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@prisma/eclipse";
+} from "@kumo-group/eclipse";
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   const mdxComponents = {

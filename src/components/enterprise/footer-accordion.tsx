@@ -1,4 +1,4 @@
-import { Accordions, Accordion } from "@prisma/eclipse";
+import { Accordions, Accordion } from "@kumo-group/eclipse";
 
 export const FooterAccordion = () => {
   return (

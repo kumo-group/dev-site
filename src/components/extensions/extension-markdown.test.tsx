@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { extensions } from "@prisma-docs/ui/data/extensions";
+import { extensions } from "@kumo-group/docs-ui/data/extensions";
 import { ExtensionMarkdown } from "./extension-markdown";
 
 const html = (text: string) => renderToStaticMarkup(<ExtensionMarkdown text={text} />);

@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
 import { BurstFill } from "@/components/brand/burst-fill";
 import { observeAnimationActivity } from "@/lib/animation-activity";
 import { cn } from "@/lib/utils";

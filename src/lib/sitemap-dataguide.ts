@@ -59,8 +59,8 @@ type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
  */
 export async function getDataguideSitemapPaths(fetchIndex: Fetch = fetch): Promise<string[]> {
   try {
-    // Read fresh, once, at build, like `loadTemplates("build")`: a
-    // `next.revalidate` fetch would make Next rebuild /sitemap.xml on the server.
+    // Read fresh, once, at build: a `next.revalidate` fetch would make Next
+    // rebuild /sitemap.xml on the server.
     const response = await fetchIndex(DATAGUIDE_SITEMAP_INDEX_URL, {
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),

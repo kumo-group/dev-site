@@ -1,24 +1,83 @@
-# Kumo Site Host
+# Kumo developer site
 
-Primary host app for the multi-zone Next.js setup.
+The Kumo marketing site is an independently maintained Next.js application. It is the public root host at https://dev.kumose.cc.
 
-## Run locally
+Docs and blog are separate applications. This site links to them; Caddy routes those paths.
+
+## Requirements
+
+- Node.js compatible with the versions required by the dependencies.
+- pnpm.
+
+## Getting started
+
+Install dependencies:
 
 ```bash
 pnpm install
+```
+
+Start the development server:
+
+```bash
 pnpm dev
 ```
 
-Runs on `http://localhost:3000`.
+Open http://localhost:3000.
 
-## Notes
+Build the application:
 
-- This app is the root host zone.
-- Content-specific routes are expected to be served by dedicated zones.
+```bash
+pnpm build
+```
+
+Run the production server locally:
+
+```bash
+pnpm start
+```
+
+The production server listens on port `3000`. Production should run `pnpm build && pnpm start`, not `pnpm dev`.
+
+## URL and deployment model
+
+This application has no `basePath`. Static assets use:
+
+```js
+assetPrefix: "/site-static",
+```
+
+Caddy (or the equivalent public reverse proxy) must forward:
+
+| Public path | Destination |
+| --- | --- |
+| `/` | This site (`:3000`) |
+| `/site-static/*` | This site's static assets |
+| `/docs/*` | Docs application |
+| `/docs-static/*` | Docs application's static assets |
+| `/blog/*` | Blog application |
+| `/blog-static/*` | Blog application's static assets |
+
+Production deployments should set:
+
+```env
+NEXT_PUBLIC_SITE_ORIGIN=https://dev.kumose.cc
+```
+
+`NEXT_PUBLIC_SITE_ORIGIN` must contain the origin only.
+
+For local development, the default origin is `http://localhost:3000`. Local `/docs` and `/blog` requests succeed only when Caddy (or another proxy) is routing those paths to the other apps.
+
+## Shared packages
+
+The application consumes published packages:
+
+- `@kumo-group/docs-ui`
+- `@kumo-group/eclipse`
 
 ## Colours and dark mode
 
-How the theme is chosen, stored and switched is in `packages/ui/THEME.md`. Pages follow the theme through tokens in `src/app/globals.css`. Several of them are the same colour in light, so choose by what the colour is for and look at the result in dark.
+How the theme is chosen, stored and switched is in `@kumo-group/docs-ui` (`THEME.md` in that package). Pages follow the theme through tokens in `src/app/globals.css`. Several of them are the same colour in light, so choose by what the colour is for and look at the result in dark.
 
 | What it is | Token |
 | --- | --- |

@@ -3,7 +3,7 @@
 import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
 import { PrismButton } from "@/components/brand/prism-button";
 import { cn } from "@/lib/utils";
 import { CONSOLE_SIGNUP_URL, landingCtaLabel } from "./content";

@@ -1,4 +1,4 @@
-import { Card, CardContent, Action } from "@prisma/eclipse";
+import { Card, CardContent, Action } from "@kumo-group/eclipse";
 
 const capabilities = [
   {

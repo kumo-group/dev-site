@@ -3,7 +3,7 @@ import { getBaseUrl } from "@/lib/url";
 import { SITE_NAME } from "@/lib/site-metadata";
 import { getOgCardUrl } from "@/lib/og-card";
 import { getAgentMarkdownPath, getMarkdownUrlPath } from "@/lib/agent-markdown";
-import { OG_HEIGHT, OG_WIDTH, type OgAccent } from "@prisma-docs/ui/components/og-image";
+import { OG_HEIGHT, OG_WIDTH, type OgAccent } from "@kumo-group/docs-ui/components/og-image";
 
 type PageMetadataOptions = {
   title: string;

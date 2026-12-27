@@ -1,6 +1,6 @@
 "use client";
 
-import { useNewsletter } from "@prisma-docs/ui/hooks/use-newsletter";
+import { useNewsletter } from "@kumo-group/docs-ui/hooks/use-newsletter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 

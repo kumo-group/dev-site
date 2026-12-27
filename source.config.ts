@@ -5,13 +5,21 @@ import {
   remarkImage,
   remarkMdxFiles,
 } from "fumadocs-core/mdx-plugins";
-import { prismaMark } from "@prisma-docs/ui/mdx/rehype-code-options";
 import { defineCollections, defineConfig, frontmatterSchema } from "fumadocs-mdx/config";
 import lastModified from "fumadocs-mdx/plugins/last-modified";
 import { z } from "zod";
 import convert from "npm-to-yarn";
 import { answerPageSchema } from "./src/lib/answer-page-schema";
 import { codeColourReplacements } from "./src/lib/code-colours";
+
+// The published UI package no longer exports prismaMark. Keep the current
+// Kumo mark for `prisma` code blocks; fumadocs still ships the retired triangle.
+const prismaMark =
+  '<svg viewBox="0 0 263 264" fill="none" aria-hidden="true">' +
+  '<path d="M57.3357 92.5003L0 149.939V53.5L53.2105 0.10425V0H149.524L57.3357 92.5003Z" fill="#04D5E7"/>' +
+  '<path d="M263 91.7452L91.0537 264H0V172.229L171.92 0H263V91.7452Z" fill="#FE4352"/>' +
+  '<path d="M209.686 264H113.373L156.453 220.773L263.001 114.034V210.5L209.686 264Z" fill="#FEBE29"/>' +
+  "</svg>";
 
 export const answerPages = defineCollections({
   type: "doc",

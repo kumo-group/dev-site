@@ -1,4 +1,4 @@
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
 import {
@@ -127,7 +127,7 @@ function buildStructuredData(baseUrl: string) {
 export default function BaaPage() {
   return (
     <>
-      <JsonLd id="baa-structured-data" data={buildStructuredData("https://www.prisma.io")} />
+      <JsonLd id="baa-structured-data" data={buildStructuredData("https://dev.kumose.cc")} />
       <LegalAgreementPage
         title="HIPAA Business Associate Agreement"
         intro="The standard HIPAA Business Associate Agreement Kumo Data, Inc. signs with customers on the Business plan before they store protected health information in Kumo Postgres or in apps hosted on Kumo Compute."

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 import { byDownloads, isNewListing, pickFeatured } from "./featured-picks";
 
 const entry = (slug: string, addedAt = "2026-01-01", name = slug) =>

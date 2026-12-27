@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 import { cn } from "@/lib/utils";
 import type { SHAPES } from "@/components/brand/glass-prism";
 import { Texture } from "@/components/brand/texture";

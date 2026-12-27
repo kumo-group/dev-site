@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 import Image from "next/image";
 import parse from "html-react-parser";
-import { Avatar, Separator } from "@prisma/eclipse";
+import { Avatar, Separator } from "@kumo-group/eclipse";
 
 export type TestimonialItemType = {
   text: string | React.ReactNode;

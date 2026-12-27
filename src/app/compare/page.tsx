@@ -1,5 +1,5 @@
 import { COMPARISON_CTA } from "./_content";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { createCollectionPageStructuredData } from "@/lib/structured-data";
 import { COMPARISONS, COMPARISON_INDEX } from "./comparisons";
 import { RoleKicker } from "@/components/brand/role-kicker";

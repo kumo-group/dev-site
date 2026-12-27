@@ -1,7 +1,7 @@
 "use client";
-import database3DImage from "@prisma-docs/ui/assets/brand/database-3d.webp";
-import cpu3DImage from "@prisma-docs/ui/assets/brand/cpu-3d.webp";
-import cards3DImage from "@prisma-docs/ui/assets/brand/cards-3d.webp";
+import database3DImage from "@kumo-group/docs-ui/assets/brand/database-3d.webp";
+import cpu3DImage from "@kumo-group/docs-ui/assets/brand/cpu-3d.webp";
+import cards3DImage from "@kumo-group/docs-ui/assets/brand/cards-3d.webp";
 
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";

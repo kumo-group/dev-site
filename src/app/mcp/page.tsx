@@ -1,6 +1,6 @@
 import { createPageMetadata } from "@/lib/page-metadata";
 import { createSoftwareApplicationStructuredData } from "@/lib/structured-data";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 
 import { McpAgentsSection } from "./_components/mcp-agents-section";
 import { McpCapabilitiesSection } from "./_components/mcp-capabilities-section";

@@ -1,5 +1,5 @@
-import { TooltipInfo } from "@prisma-docs/ui/components/tooltip-info";
-import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@prisma/eclipse";
+import { TooltipInfo } from "@kumo-group/docs-ui/components/tooltip-info";
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@kumo-group/eclipse";
 
 export function PartnersTable() {
   return (

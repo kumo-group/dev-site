@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Children, isValidElement, type ReactNode } from "react";
-import { ThemeToggle } from "@prisma-docs/ui/components/theme-toggle";
+import { ThemeToggle } from "@kumo-group/docs-ui/components/theme-toggle";
 import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import RootLayout from "./layout";

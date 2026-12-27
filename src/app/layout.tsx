@@ -1,5 +1,5 @@
-import "@prisma-docs/ui/search.css";
-import { UnifiedSearchProvider } from "@prisma-docs/ui/components/unified-search";
+import "@kumo-group/docs-ui/search.css";
+import { UnifiedSearchProvider } from "@kumo-group/docs-ui/components/unified-search";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import type React from "react";
@@ -7,27 +7,18 @@ import { Geist_Mono, Inter, Sora } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
-import { UtmPersistence } from "@/components/utm-persistence";
 import { SiteChrome } from "@/components/site-chrome";
 import { siteConfig } from "@/lib/config";
 import { createSiteStructuredData } from "@/lib/structured-data";
 import { getBaseUrl } from "@/lib/url";
 import { SITE_HOME_DESCRIPTION, SITE_HOME_TITLE } from "@/lib/site-metadata";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
-import { GoogleTagManager } from "@prisma-docs/ui/components/google-tag-manager";
-import { OpenAiPixel } from "@prisma-docs/ui/components/openai-pixel";
-import { FreebuffPixel } from "@prisma-docs/ui/components/freebuff-pixel";
-import { ToltScript } from "@prisma-docs/ui/components/tolt-script";
-import { PromptwatchScript } from "@prisma-docs/ui/components/promptwatch-script";
-import { FontAwesomeScript as WebFA } from "@prisma/eclipse";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
+import { FontAwesomeScript as WebFA } from "@kumo-group/eclipse";
 import "./globals.css";
 
-// The 2026-rebrand shell (Sora/Inter, redesign Header/Footer) carrying the
-// production analytics stack: CookieYes consent, GTM (Consent Mode), Tolt
-// affiliate, PostHog (src/instrumentation-client.ts), Promptwatch (cookieless,
-// ungated), UTM persistence, and site structured data. FontAwesome stays
-// mounted while pages that still use fa-* glyphs are being rebuilt in the
-// new system.
+// The 2026-rebrand shell (Sora/Inter, redesign Header/Footer) with site
+// structured data. FontAwesome stays mounted while pages that still use fa-*
+// glyphs are being rebuilt in the new system.
 
 const sora = Sora({
   subsets: ["latin"],
@@ -105,27 +96,11 @@ export default function RootLayout({
           data-auto-add-css="false"
           strategy="afterInteractive"
         />
-        <Script
-          id="cookieyes"
-          type="text/javascript"
-          src="https://cdn-cookieyes.com/client_data/96980f76df67ad5235fc3f0d/script.js"
-          strategy="lazyOnload"
-        />
-        <GoogleTagManager section="website" />
-        {/* ChatGPT ads pixel, consent-gated on the CookieYes advertisement category */}
-        <OpenAiPixel />
-        {/* Freebuff ads pixel: queue stub always, tag only with advertisement consent */}
-        <FreebuffPixel />
-        {/* Tolt affiliate tracking: tolt.js only with analytics consent */}
-        <ToltScript />
-        {/* Promptwatch visitor analytics — cookieless, loaded without a consent gate */}
-        <PromptwatchScript />
         <JsonLd id="site-structured-data" data={siteStructuredData} />
       </head>
       <body className="antialiased">
         <ThemeProvider>
           <UnifiedSearchProvider>
-            <UtmPersistence />
             <a href="#content" className="skip-link">
               Skip to content
             </a>

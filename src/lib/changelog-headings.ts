@@ -45,20 +45,21 @@ const STRUCTURAL = [
   /^enterprise support$/,
   /^open roles\b/,
   /^huge thanks\b/,
-  /^why choose prisma\b/,
-  /prismasphere|prismaverse/,
+  /^why choose (prisma|kumo)\b/,
+  /prismasphere|prismaverse|kumosphere|kumoverse/,
   /^new content\b/,
   /^share our posts\b/,
   /^we value your feedback\b/,
   /\bin the wild$/,
   /^hiring$/,
   /^stay in the loop$/,
-  /^join the prisma\b/,
+  /^join the (prisma|kumo)\b/,
   /\binsider program$/,
   /^doc(umentation)? updates$/,
   /^where in the world\b/,
   /^(rest api|orm|mcp|platform)$/,
   /^prisma( (orm|postgres|compute|studio|console|composer|mcp server|accelerate|optimize|pulse))?( \d+)?$/,
+  /^kumo( (orm|postgres|compute|studio|console|composer|mcp server|accelerate|optimize|pulse))?( \d+)?$/,
 ];
 
 // Once the per-product sections start, the rest of the entry is detail.
@@ -68,6 +69,7 @@ const END_OF_HIGHLIGHTS = [
   /^deprecations$/,
   /^fixes( and improvements)?$/,
   /^prisma (orm|postgres|compute|studio|console|composer)$/,
+  /^kumo (orm|postgres|compute|studio|console|composer)$/,
 ];
 
 const isStructural = (text: string) => STRUCTURAL.some((re) => re.test(text.toLowerCase()));

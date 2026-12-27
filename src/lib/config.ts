@@ -1,11 +1,11 @@
-import { SITE_FOOTER_LINKS, SITE_SOCIAL_LINKS } from "@prisma-docs/ui/data/site-footer";
-import { SITE_NAV, SITE_PLATFORM, SITE_STACK_LINK } from "@prisma-docs/ui/data/site-nav";
+import { SITE_FOOTER_LINKS, SITE_SOCIAL_LINKS } from "@kumo-group/docs-ui/data/site-footer";
+import { SITE_NAV, SITE_PLATFORM, SITE_STACK_LINK } from "@kumo-group/docs-ui/data/site-nav";
 
 export const siteConfig = {
   name: "Kumo",
   description:
     "Kumo makes Kumo ORM, Kumo Postgres and Kumo Compute: a type-safe ORM for TypeScript, managed Postgres, and hosting for TypeScript apps next to their database in one project.",
-  url: "https://www.prisma.io",
+  url: "https://dev.kumose.cc",
   ogImage: "/og.png",
   // The hero proof line, shared by the homepage and /contact so the numbers
   // can't drift apart. The first entry is rendered as "Trusted by <stat>
@@ -19,12 +19,12 @@ export const siteConfig = {
   ],
   // Routes per design-ref/sitemap.md (Phase 1). The header's links live in
   // the shared UI package so the blog's navbar uses the same ones
-  // (@prisma-docs/ui/data/site-nav).
+  // (@kumo-group/docs-ui/data/site-nav).
   platform: SITE_PLATFORM,
   stack: SITE_STACK_LINK,
   nav: SITE_NAV,
   // The footer's links live in the shared UI package so the blog's footer
-  // uses the same ones (@prisma-docs/ui/data/site-footer).
+  // uses the same ones (@kumo-group/docs-ui/data/site-footer).
   footer: SITE_FOOTER_LINKS,
   social: SITE_SOCIAL_LINKS,
 };

@@ -4,8 +4,8 @@ import { AnimatedWordmark } from "@/components/brand/animated-wordmark";
 import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { SiteLink } from "@/components/site-link";
 import { siteConfig } from "@/lib/config";
-import { GooglePreferredSourceButton } from "@prisma-docs/ui/components/google-preferred-source";
-import { ThemeToggle } from "@prisma-docs/ui/components/theme-toggle";
+import { GooglePreferredSourceButton } from "@/components/google-preferred-source";
+import { ThemeToggle } from "@kumo-group/docs-ui/components/theme-toggle";
 
 // Reference-style footer (Fincrest): brand block on the left (logo,
 // email, Google link, copyright), link columns on the right, and the giant

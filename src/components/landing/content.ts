@@ -1,4 +1,4 @@
-import type { OgAccent } from "@prisma-docs/ui/components/og-image";
+import type { OgAccent } from "@kumo-group/docs-ui/components/og-image";
 import type { ProductAccentName, ProductIconName } from "@/components/product/icons";
 import type { ProductTourStop } from "@/components/product/types";
 import type { PlanName } from "./landing-plans";

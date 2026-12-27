@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Check, TestTubeDiagonal } from "lucide-react";
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 import {
   MATURITY_LEVELS_URL,
   getCardMaturity,
   getDatabaseLabel,
-} from "@prisma-docs/ui/data/extensions";
+} from "@kumo-group/docs-ui/data/extensions";
 import { formatDownloadsCompact, formatDownloadsFull } from "@/lib/extensions/downloads";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";

@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "../../packages/ui/src/styles/globals.css",
+    "css": "node_modules/@kumo-group/docs-ui/dist/styles/globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
@@ -15,8 +15,8 @@
     "components": "@/components",
     "hooks": "@/hooks",
     "lib": "@/lib",
-    "utils": "@prisma-docs/ui/lib/utils",
-    "ui": "@prisma-docs/ui/components"
+    "utils": "@/lib/cn",
+    "ui": "@kumo-group/docs-ui/components"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

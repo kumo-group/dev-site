@@ -1,6 +1,6 @@
 import { createPageMetadata } from "@/lib/page-metadata";
 import Image from "next/image";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { ProductHero } from "@/components/product/product-hero";
 import { Github } from "@/components/icons/forma";
 import { Faq } from "@/components/sections/faq";

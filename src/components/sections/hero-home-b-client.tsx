@@ -1,7 +1,6 @@
 "use client";
 
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
-import posthog from "posthog-js";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./hero-home-b.module.css";
 
@@ -64,12 +63,6 @@ export function CommandCopy({ command, ctaLocation }: { command: string; ctaLoca
     } catch {
       ok = false;
     }
-    posthog.capture("site:command_copied", {
-      command,
-      copied: ok,
-      cta_location: ctaLocation,
-      page_path: window.location.pathname,
-    });
     if (!ok) return;
     setCopied(true);
     clearTimeout(timer.current);

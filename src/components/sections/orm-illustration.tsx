@@ -1,6 +1,6 @@
 "use client";
 
-import cards3DImage from "@prisma-docs/ui/assets/brand/cards-3d.webp";
+import cards3DImage from "@kumo-group/docs-ui/assets/brand/cards-3d.webp";
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";

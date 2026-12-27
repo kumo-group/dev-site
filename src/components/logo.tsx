@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { KumoLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
+import { KumoLogoMenu } from "@kumo-group/docs-ui/components/kumo-logo-menu";
 import { KumoLockup } from "@/components/brand/prisma-lockup";
 
 // Right-clicking the logo opens the shared brand menu (the same one the docs

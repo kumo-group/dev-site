@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from "react";
-import { CodeBlockTab, CodeBlockTabs, CodeBlockTabsTrigger } from "@prisma/eclipse";
+import { CodeBlockTab, CodeBlockTabs, CodeBlockTabsTrigger } from "@kumo-group/eclipse";
 import { AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { AnchorHeading } from "@/app/compare/anchor-heading";
 import { CompareTable, type CompareTableProps } from "@/app/compare/compare-table";

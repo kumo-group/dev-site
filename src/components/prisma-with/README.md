@@ -170,7 +170,7 @@ import { Hero, WhySection, HowSection } from "@/components/prisma-with";
 
 All components use:
 - Tailwind CSS utilities
-- Eclipse design system components (`@prisma/eclipse`)
+- Eclipse design system components (`@kumo-group/eclipse`)
 - CSS variables for theming (light/dark mode compatible)
 
 ## Type Safety

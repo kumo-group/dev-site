@@ -28,7 +28,7 @@ test("headings drop markdown, keep inline code, and are numbered when repeated",
   ].join("\n\n");
   assert.deepEqual(extractHeadings(content), [
     { depth: 2, text: "Connect with any ORM", id: "-connect-with-any-orm" },
-    { depth: 3, text: "Kumo 8 is now prisma@latest", id: "prisma-8-is-now-prismalatest" },
+    { depth: 3, text: "Kumo 8 is now prisma@latest", id: "kumo-8-is-now-prismalatest" },
     { depth: 2, text: "Fixes", id: "fixes" },
     { depth: 2, text: "Fixes", id: "fixes-1" },
   ]);
@@ -87,7 +87,7 @@ test("highlights come from the h3s under a Highlights section, shown without the
   assert.deepEqual(extractHighlights(content), [
     {
       text: "Import any GitHub repository to Kumo Compute",
-      id: "new--import-any-github-repository-to-prisma-compute",
+      id: "new--import-any-github-repository-to-kumo-compute",
     },
     { text: "Follow one getting-started path", id: "docs--follow-one-getting-started-path" },
   ]);

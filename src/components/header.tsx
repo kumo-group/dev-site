@@ -1,7 +1,7 @@
 "use client";
 
-import { UnifiedSearchTrigger } from "@prisma-docs/ui/components/unified-search";
-import { useScrollThreshold } from "@prisma-docs/ui/hooks/use-scroll-threshold";
+import { UnifiedSearchTrigger } from "@kumo-group/docs-ui/components/unified-search";
+import { useScrollThreshold } from "@kumo-group/docs-ui/hooks/use-scroll-threshold";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -21,8 +21,8 @@ import { Logo } from "@/components/logo";
 import { SiteLink } from "@/components/site-link";
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
-import { trackCTA } from "@prisma-docs/ui/lib/analytics";
-import { RESOURCE_GLYPHS } from "@prisma-docs/ui/components/site-nav-glyphs";
+import { trackCTA } from "@kumo-group/docs-ui/lib/analytics";
+import { RESOURCE_GLYPHS } from "@kumo-group/docs-ui/components/site-nav-glyphs";
 
 // A Resources item's glyph, shared with the blog's navbar.
 function ResourceGlyph({ href }: { href: string }) {
@@ -118,7 +118,7 @@ export function Header() {
           {siteConfig.nav.map((item) =>
             "items" in item ? (
               // The Resources menu: the same entries and glyphs as the blog's
-              // (@prisma-docs/ui/data/site-nav), two to a row.
+              // (@kumo-group/docs-ui/data/site-nav), two to a row.
               <NavigationMenu key={item.label} viewport={false}>
                 <NavigationMenuList>
                   <NavigationMenuItem>

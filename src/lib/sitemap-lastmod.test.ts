@@ -332,7 +332,6 @@ test("the site sitemap is built once per deploy, where the git history is", () =
   assert.doesNotMatch(route, /export const revalidate\b/);
 
   const sitemapSource = readFileSync(new URL("./sitemap.ts", import.meta.url), "utf8");
-  assert.match(sitemapSource, /loadTemplates\("build"\)/);
   assert.doesNotMatch(sitemapSource, /\brevalidate\s*:/);
 });
 

@@ -1,4 +1,4 @@
-import { Action, Card } from "@prisma/eclipse";
+import { Action, Card } from "@kumo-group/eclipse";
 import { cn } from "../../lib/cn";
 
 type SupportCardProps = {

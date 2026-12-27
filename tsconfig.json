@@ -15,10 +15,7 @@
     "jsx": "react-jsx",
     "incremental": true,
     "paths": {
-      "@/*": ["./src/*"],
-      "@prisma-docs/ui/components/*": ["../../packages/ui/src/components/*.tsx"],
-      "@prisma-docs/ui/lib/*": ["../../packages/ui/src/lib/*.ts"],
-      "@prisma-docs/ui/data/*": ["../../packages/ui/src/data/*.ts"]
+      "@/*": ["./src/*"]
     },
     "plugins": [
       {

@@ -4,7 +4,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { textContent } from "@prisma-docs/ui/lib/html-text";
+import { textContent } from "@kumo-group/docs-ui/lib/html-text";
 import { createFaqStructuredData } from "@/lib/structured-data";
 import { stripFaqAnswerMarkup } from "@/lib/faq-answer";
 import { renderMarkdownForPath } from "@/lib/markdown-pages";

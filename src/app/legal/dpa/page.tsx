@@ -1,4 +1,4 @@
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
 import {
@@ -159,7 +159,7 @@ function buildStructuredData(baseUrl: string) {
 export default function DpaPage() {
   return (
     <>
-      <JsonLd id="dpa-structured-data" data={buildStructuredData("https://www.prisma.io")} />
+      <JsonLd id="dpa-structured-data" data={buildStructuredData("https://dev.kumose.cc")} />
       <LegalAgreementPage
         title="Data Processing Agreement"
         intro="The Data Processing Agreement between you and Kumo Data, Inc. that governs how Kumo processes personal data on your behalf under the GDPR, UK GDPR, CCPA and other data protection laws."

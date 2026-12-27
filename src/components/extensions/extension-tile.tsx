@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 import { githubAvatarUrl, githubLogin } from "@/lib/github-login";
 import { cn } from "@/lib/utils";
 import { DARK_MARKS, EXTENSION_LOGOS, KindTile } from "./kind-glass";

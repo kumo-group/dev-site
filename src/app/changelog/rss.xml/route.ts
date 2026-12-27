@@ -1,4 +1,4 @@
-import { generateRSS } from "@prisma-docs/ui/lib/rss";
+import { generateRSS } from "@kumo-group/docs-ui/lib/rss";
 import { extractPreview, getChangelogEntries } from "@/lib/changelog";
 import { getBaseUrl } from "@/lib/url";
 

@@ -1,4 +1,4 @@
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 
 /**
  * Which extensions the directory features, and the order listings follow.

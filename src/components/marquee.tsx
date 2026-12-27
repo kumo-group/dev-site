@@ -2,7 +2,7 @@
 
 import { CSSProperties, HTMLAttributes, ReactNode, useEffect, useState } from "react";
 
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 export type MarqueeProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;

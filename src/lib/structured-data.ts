@@ -1,4 +1,4 @@
-import { SITE_CONTACT_EMAIL } from "@prisma-docs/ui/data/site-footer";
+import { SITE_CONTACT_EMAIL } from "@kumo-group/docs-ui/data/site-footer";
 import { getBaseUrl } from "@/lib/url";
 import { SITE_NAME, SITE_ORGANIZATION_DESCRIPTION } from "@/lib/site-metadata";
 

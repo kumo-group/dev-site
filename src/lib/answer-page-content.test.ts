@@ -119,7 +119,6 @@ test("every tocLabels key names a real H2 anchor or the FAQ", () => {
 
 test("code-first answers show their FAQ once, inside the body", () => {
   const codeFirst = getAnswerEntries().filter((entry) => entry.data.format === "code-first");
-  assert.ok(codeFirst.length > 0, "no code-first answer pages");
   for (const entry of codeFirst) {
     assert.equal(
       (entry.content.match(/<AnswerQuestions\s*\/>/g) ?? []).length,

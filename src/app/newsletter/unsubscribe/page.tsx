@@ -1,7 +1,7 @@
 import {
   NEWSLETTER_UNSUBSCRIBE_COOKIE_NAME,
   isValidNewsletterUnsubscribeToken,
-} from "@prisma-docs/ui/lib/newsletter-subscription";
+} from "@kumo-group/docs-ui/lib/newsletter-subscription";
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { cookies } from "next/headers";

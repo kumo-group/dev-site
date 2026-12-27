@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import {
   UTILITY_HEADER_ACTION,
   UTILITY_HEADER_ARROW,

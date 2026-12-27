@@ -1,5 +1,5 @@
-import type { ExtensionEntry } from "@prisma-docs/ui/data/extensions";
-import { getInstallCommand } from "@prisma-docs/ui/data/extensions";
+import type { ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
+import { getInstallCommand } from "@kumo-group/docs-ui/data/extensions";
 import { ArrowUpRight, FileCode2, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CodeTokenText, TOKEN_COLOURS } from "../code-token";
@@ -14,7 +14,7 @@ import type { UsageSnippet } from "../usage-snippets";
  * (eclipse.prisma.io/docs/components/code): a white card with a weak border,
  * the file name with a file icon in a header row, line numbers on multiline
  * code, and the copy button at the top right of the code. Eclipse's block
- * isn't in @prisma/eclipse yet, so its markup and classes are copied here,
+ * isn't in @kumo-group/eclipse yet, so its markup and classes are copied here,
  * with the site's border and mono tokens in place of Eclipse's own.
  */
 export function CodePanel({ file, code }: { file: string; code: string }) {

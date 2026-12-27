@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { textContent } from "@prisma-docs/ui/lib/html-text";
+import { textContent } from "@kumo-group/docs-ui/lib/html-text";
 import { CountUp, countUpStep, countUpTokens } from "@/components/motion/count-up";
 
 // Outside the Next.js bundler, `import Image from "next/image"` resolves to the

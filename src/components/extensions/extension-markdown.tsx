@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import { parseExtensionMarkdown, type MarkdownNode } from "@prisma-docs/ui/lib/extension-markdown";
+import { parseExtensionMarkdown, type MarkdownNode } from "@kumo-group/docs-ui/lib/extension-markdown";
 import { cn } from "@/lib/utils";
 import { MONO } from "./mono";
 

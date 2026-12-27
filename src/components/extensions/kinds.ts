@@ -1,4 +1,4 @@
-import { isDatabase, isMiddleware, type ExtensionEntry } from "@prisma-docs/ui/data/extensions";
+import { isDatabase, isMiddleware, type ExtensionEntry } from "@kumo-group/docs-ui/data/extensions";
 
 /**
  * What an extension adds, derived from its tags the same way the docs tables
