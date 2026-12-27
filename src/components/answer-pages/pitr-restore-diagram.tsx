@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { PITR_RESTORE_DIAGRAM_TEXT } from "@/lib/pitr-restore-diagram-text";
-import { Logo, POSTGRES_LOGO, PRISMA_LOGO } from "./diagram-logos";
+import { Logo, POSTGRES_LOGO, KUMO_LOGO } from "./diagram-logos";
 import styles from "./diagram.module.css";
 
 // How a point-in-time restore works, drawn as a branch that follows time from
@@ -161,7 +161,7 @@ export function PitrRestoreDiagram() {
       >
         <div className="flex h-5 items-center justify-between gap-3" aria-hidden>
           <span className={`inline-flex items-center gap-2 whitespace-nowrap ${LABEL}`}>
-            <Logo logo={PRISMA_LOGO} className="size-3.5" />
+            <Logo logo={KUMO_LOGO} className="size-3.5" />
             Kumo Postgres
           </span>
           <span className={`border-(--diagram-edge) text-(--diagram-muted) ${PILL}`}>

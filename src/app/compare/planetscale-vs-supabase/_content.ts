@@ -181,14 +181,14 @@ export const SUPABASE_FITS = [
   "The team needs SOC 2 and ISO 27001 reports from the Team plan.",
 ];
 
-export const PRISMA_FITS = [
+export const KUMO_FITS = [
   "The database should be PostgreSQL that any client can use, with Kumo ORM available as an option.",
   "The TypeScript app should deploy as HTTP services on Kumo Compute, in the same Kumo project as the database.",
   "Database usage should be billed by operations and storage, with unlimited data transfer and a spend limit on paid plans.",
   "A coding agent should be able to create a working database with one command and no account.",
 ];
 
-export const PRISMA_OPTION = [
+export const KUMO_OPTION = [
   {
     id: "operation-pricing",
     title: "Billed per operation, not per instance",

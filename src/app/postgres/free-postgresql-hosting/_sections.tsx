@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/table";
 import { renderFaqAnswer } from "@/lib/faq-answer";
 import { cn } from "@/lib/utils";
-import { PRODUCT_TESTIMONIALS_HEADING } from "@/lib/markdown/product";
 import {
   FREE_POSTGRES_HERO_SECONDARY_CTA,
   FREE_POSTGRES_CLOSER_BENEFITS,
@@ -326,7 +325,7 @@ export function FreePostgresPage() {
       />
       <CompareLinks intro={FREE_POSTGRES_COMPARE_INTRO} links={FREE_POSTGRES_COMPARE_LINKS} />
       <Faq items={FREE_POSTGRES_FAQ} id="faq" />
-      <TestimonialsReveal heading={PRODUCT_TESTIMONIALS_HEADING} />
+      <TestimonialsReveal heading="Trusted by 500K+ TypeScript developers" />
       <ProductCta
         cta={{
           headline: FREE_POSTGRES_CLOSER_HEADLINE,

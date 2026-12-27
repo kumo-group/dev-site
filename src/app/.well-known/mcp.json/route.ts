@@ -1,6 +1,6 @@
 import { buildMcpDiscovery } from "@/lib/agent-skills";
 
-export const revalidate = false;
+export const dynamic = "force-static";
 
 export async function GET() {
   return new Response(JSON.stringify(buildMcpDiscovery(), null, 2), {

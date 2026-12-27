@@ -3,7 +3,7 @@ import { PrismRay } from "@/components/brand/prism-ray";
 import { Texture } from "@/components/brand/texture";
 import { CheckBold } from "@/components/icons/forma";
 import { ContactMessageForm } from "@/components/sections/contact-message-form";
-import { getLiveProof } from "@/lib/github-stars";
+import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 // Same three brand colours, in the same order, as the hero checkmarks on the
@@ -22,9 +22,8 @@ const CHECK_COLORS = ["text-prism-cyan-500", "text-prism-yellow-400", "text-pris
 // yellow 46%, red 50%, 40rem) bloom all the way up behind the copy and the
 // subhead loses contrast — measured on the first pass. Same treatment, softer,
 // shorter, with the white fade pulled down over it.
-export async function ContactHero() {
-  // The homepage hero's proof line, live star count included.
-  const proof = await getLiveProof();
+export function ContactHero() {
+  const proof = siteConfig.proof;
   return (
     <section className="bg-background px-3 pt-3 sm:px-4 sm:pt-4">
       <div className="relative mx-auto max-w-[96rem] overflow-hidden rounded-[1.5rem] border border-contrast/[0.06] bg-background">
@@ -72,7 +71,7 @@ export async function ContactHero() {
                 you&apos;re working on and we&apos;ll route your message to the right person.
                 Already building and need help? We&apos;ll point you to the fastest support channel.
               </p>
-              {/* The homepage hero's proof stats, verbatim (getLiveProof) —
+              {/* The homepage hero's proof stats, verbatim —
                   approved copy reused rather than new words, and it fills the
                   column beside the form.
                   Carried in the hero's coloured-checkmark bullet styling, but

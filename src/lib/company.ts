@@ -31,7 +31,7 @@ export const TEAM_PHOTOS = [
   },
   {
     src: "/company/team/masonry_8.webp",
-    alt: "Kumo team members posing in front of illuminated PRISMA lettering",
+    alt: "Kumo team members posing in front of illuminated KUMO lettering",
   },
   {
     src: "/company/team/masonry_6.webp",

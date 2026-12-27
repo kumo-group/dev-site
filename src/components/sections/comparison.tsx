@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import {
   COMPARISON_INTRO,
   COMPARISON_POINTS,
-  PRISMA_TRANSCRIPT,
+  KUMO_TRANSCRIPT,
   VENDOR_TRANSCRIPT,
   type TerminalLine,
   type Transcript,
@@ -152,7 +152,7 @@ export function Comparison() {
           className="mt-14 grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[1.25rem] border border-contrast/[0.06] bg-paper lg:grid-cols-2"
         >
           <Half transcript={VENDOR_TRANSCRIPT} lit={false} />
-          <Half transcript={PRISMA_TRANSCRIPT} lit />
+          <Half transcript={KUMO_TRANSCRIPT} lit />
         </Reveal>
 
         <ul className="mt-10 grid gap-5 md:grid-cols-3 md:gap-12">

@@ -5,7 +5,7 @@ import database3DImage from "@kumo-group/docs-ui/assets/brand/database-3d-cyan-t
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Github } from "@/components/icons/forma";
-import { getLiveProof } from "@/lib/github-stars";
+import { siteConfig } from "@/lib/config";
 import { CommandCopy, HeroCta } from "./hero-home-b-client";
 import { LogoList } from "./logo-cloud";
 import styles from "./hero-home-b.module.css";
@@ -81,10 +81,8 @@ function ArrowRight({ size }: { size: number }) {
  * can do here, straight away. Get a Postgres database or deploy an app, from
  * the Console or with one command; the ORM gets a quiet link.
  */
-export async function HeroHomeB() {
-  // The live GitHub star count, refreshed hourly, as on today's hero (see
-  // lib/github-stars.ts); "47,800+" if GitHub can't be reached.
-  const proof = await getLiveProof();
+export function HeroHomeB() {
+  const proof = siteConfig.proof;
   // No stars entry, no caption: never put another stat next to "stars on GitHub".
   const stars = proof.find((entry) => entry.id === "github-stars");
 

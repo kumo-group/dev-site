@@ -23,7 +23,7 @@ export type CompareLink = {
 export const PRICING_COMPARE_INTRO =
   "Weighing the bill against other hosts and Postgres providers? These posts set the plans side by side, with the situations where another platform is the better pick.";
 
-export const COMPARE_PRISMA_LINKS: CompareLink[] = [
+export const COMPARE_KUMO_LINKS: CompareLink[] = [
   {
     label: "App hosting platforms with managed Postgres compared (2026)",
     href: "/blog/app-hosting-platforms-with-managed-postgres-2026",

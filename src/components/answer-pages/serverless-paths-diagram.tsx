@@ -9,7 +9,7 @@
 // docs/postgres/database/connection-pooling.mdx and serverless-driver.mdx.
 
 import type { ReactNode } from "react";
-import { Logo, PGBOUNCER_LOGO, POSTGRES_LOGO, PRISMA_LOGO } from "./diagram-logos";
+import { Logo, PGBOUNCER_LOGO, POSTGRES_LOGO, KUMO_LOGO } from "./diagram-logos";
 import styles from "./diagram.module.css";
 
 const CYAN = "#01D7E4";
@@ -125,7 +125,7 @@ function Connector({
 function KumoLabel() {
   return (
     <span className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.1em] text-(--diagram-ink) uppercase">
-      <Logo logo={PRISMA_LOGO} className="size-3.5" />
+      <Logo logo={KUMO_LOGO} className="size-3.5" />
       Kumo Postgres
     </span>
   );

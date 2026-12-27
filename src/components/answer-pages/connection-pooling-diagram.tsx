@@ -8,7 +8,7 @@
 // illustration; paths follow docs/postgres/database/connection-pooling.mdx.
 // PostgreSQL carries no version.
 
-import { Logo, PGBOUNCER_LOGO, POSTGRES_LOGO, PRISMA_LOGO } from "./diagram-logos";
+import { Logo, PGBOUNCER_LOGO, POSTGRES_LOGO, KUMO_LOGO } from "./diagram-logos";
 import styles from "./diagram.module.css";
 
 const CYAN = "#01D7E4";
@@ -171,7 +171,7 @@ function KumoHeader() {
   return (
     <div className="flex h-5 items-center justify-between gap-3">
       <span className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.1em] text-(--diagram-ink) uppercase">
-        <Logo logo={PRISMA_LOGO} className="size-3.5" />
+        <Logo logo={KUMO_LOGO} className="size-3.5" />
         Kumo Postgres
       </span>
       <span className="rounded-full border border-(--diagram-edge) bg-card px-2.5 py-0.5 text-[10.5px] font-medium text-(--diagram-muted)">

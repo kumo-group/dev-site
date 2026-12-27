@@ -1,7 +1,7 @@
 import { ArrowRightBold } from "@/components/icons/forma";
 import { Reveal } from "@/components/motion/reveal";
 import { renderFaqAnswer } from "@/lib/faq-answer";
-import { COMPARE_PRISMA_LINKS, type CompareLink } from "./compare-links-data";
+import { COMPARE_KUMO_LINKS, type CompareLink } from "./compare-links-data";
 
 // The "Compare Kumo" reading list: the comparison posts and the import guide,
 // by their stable URLs, for the pages where someone is weighing Kumo against
@@ -15,7 +15,7 @@ import { COMPARE_PRISMA_LINKS, type CompareLink } from "./compare-links-data";
 export function CompareLinks({
   intro,
   note,
-  links = COMPARE_PRISMA_LINKS,
+  links = COMPARE_KUMO_LINKS,
 }: {
   intro: string;
   note?: string;

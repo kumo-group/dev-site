@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getNeonVsSupabaseFacts } from "../neon-vs-supabase/facts";
 
+export const dynamic = "force-static";
+
 /** Machine-readable comparison facts, each value with a source URL and dateChecked. */
 export function GET() {
   return NextResponse.json(getNeonVsSupabaseFacts(), {

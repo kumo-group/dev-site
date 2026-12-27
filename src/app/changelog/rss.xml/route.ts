@@ -2,7 +2,7 @@ import { generateRSS } from "@kumo-group/docs-ui/lib/rss";
 import { extractPreview, getChangelogEntries } from "@/lib/changelog";
 import { getBaseUrl } from "@/lib/url";
 
-export const revalidate = false;
+export const dynamic = "force-static";
 
 // RSS 2.0 feed of changelog releases, newest first, from the same content as
 // /changelog, the entry pages and /changelog.md. /changelog links it from its

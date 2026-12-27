@@ -41,8 +41,8 @@ import {
   NEON_VS_PLANETSCALE_UPDATED,
   PLANETSCALE_FITS,
   PRICING,
-  PRISMA_FITS,
-  PRISMA_OPTION,
+  KUMO_FITS,
+  KUMO_OPTION,
   WRONG_CHOICE,
 } from "./_content";
 
@@ -102,7 +102,7 @@ const SOURCES = [
 const FITS = [
   { product: "Neon", items: NEON_FITS },
   { product: "PlanetScale", items: PLANETSCALE_FITS },
-  { product: "Kumo Postgres", items: PRISMA_FITS },
+  { product: "Kumo Postgres", items: KUMO_FITS },
 ] as const;
 
 /** Build the shared content tree for the HTML page and its Markdown rendition. */
@@ -222,7 +222,7 @@ function buildNeonVsPlanetscalePage(minutes: number) {
           Where does Kumo Postgres fit next to Neon and PlanetScale?
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
-          {PRISMA_OPTION.map((item) => (
+          {KUMO_OPTION.map((item) => (
             <div key={item.title} className="border-t border-border pt-5">
               <AnchorHeading
                 level={3}

@@ -17,7 +17,7 @@ export const KYSELY_AUTHOR = {
 export const KYSELY_PUBLISHED = { iso: "2026-10-16", label: "October 2026" } as const;
 export const KYSELY_UPDATED = { iso: "2026-10-18", label: "October 2026" } as const;
 
-export const CHOOSE_PRISMA = [
+export const CHOOSE_KUMO = [
   "You want models and relations in a contract file, `contract.prisma`.",
   "You want typed model queries and a SQL query builder from the same database client.",
   "You want `migration plan` to write a TypeScript migration from that contract. `db sign` records that the database already matches the contract.",
@@ -438,7 +438,7 @@ export const SWITCH_KYSELY_TYPES = `interface Database {
  * Representative `contract.prisma` matching those tables, in the shape
  * `contract infer` writes (PSL, `// use prisma-8`, the capabilities block, namespace public).
  */
-export const SWITCH_PRISMA_CONTRACT = `// use prisma-8
+export const SWITCH_KUMO_CONTRACT = `// use prisma-8
 // Contract inferred from the live database schema. Edit as needed, then run \`prisma contract emit\`.
 
 capabilities {

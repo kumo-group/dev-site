@@ -40,8 +40,8 @@ import {
   NEON_VS_SUPABASE_TITLE,
   NEON_VS_SUPABASE_UPDATED,
   PRICING,
-  PRISMA_FITS,
-  PRISMA_OPTION,
+  KUMO_FITS,
+  KUMO_OPTION,
   SUPABASE_FITS,
   WRONG_CHOICE,
 } from "./_content";
@@ -113,7 +113,7 @@ const SOURCES = [
 const FITS = [
   { product: "Neon", items: NEON_FITS },
   { product: "Supabase", items: SUPABASE_FITS },
-  { product: "Kumo Postgres", items: PRISMA_FITS },
+  { product: "Kumo Postgres", items: KUMO_FITS },
 ] as const;
 
 /** Build the shared content tree for the HTML page and its Markdown rendition. */
@@ -233,7 +233,7 @@ function buildNeonVsSupabasePage(minutes: number) {
           Where does Kumo Postgres fit next to Neon and Supabase?
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
-          {PRISMA_OPTION.map((item) => (
+          {KUMO_OPTION.map((item) => (
             <div key={item.title} className="border-t border-border pt-5">
               <AnchorHeading
                 level={3}

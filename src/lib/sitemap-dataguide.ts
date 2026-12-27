@@ -1,12 +1,13 @@
-import { DATAGUIDE_ORIGIN } from "./dataguide-markdown";
+/** The Data Guide deployment. Must match the `/dataguide/:any*` rewrite. */
+export const DATAGUIDE_ORIGIN = "https://dataguide.vercel.app";
 
 /*
  * The Data Guide's sitemaps, for the host index at /sitemap.xml. The Data
- * Guide is its own deployment (see `@/lib/dataguide-markdown`) and publishes
- * its own sitemap index. A sitemap index may not list another index, so
- * /sitemap.xml lists the child sitemaps that index names, read once when
- * /sitemap.xml is built. Kept apart from `@/lib/sitemap` so tests can load it
- * without the MDX collections that module needs.
+ * Guide is its own deployment and publishes its own sitemap index. A sitemap
+ * index may not list another index, so /sitemap.xml lists the child sitemaps
+ * that index names, read once when /sitemap.xml is built. Kept apart from
+ * `@/lib/sitemap` so tests can load it without the MDX collections that
+ * module needs.
  */
 
 /** The Data Guide's own sitemap index. */

@@ -35,7 +35,7 @@ import {
   APART,
   CHECKED,
   CHOOSE_KYSELY,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   COMPARE_ROWS,
   FAQ,
   KYSELY_AUTHOR,
@@ -46,7 +46,7 @@ import {
   SAME_QUERY_LINE_GROUPS,
   SWITCH_COMMANDS,
   SWITCH_KYSELY_TYPES,
-  SWITCH_PRISMA_CONTRACT,
+  SWITCH_KUMO_CONTRACT,
   WRONG_CHOICE,
   DATABASE_MATRIX,
   type DatabaseStatus,
@@ -196,7 +196,7 @@ function buildKyselyPage(minutes: number) {
           competitor: "Kysely",
           prisma: "Kumo ORM",
           competitorItems: CHOOSE_KYSELY,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
       </section>
 
@@ -436,7 +436,7 @@ function buildKyselyPage(minutes: number) {
           </CodeBlockTab>
           <CodeBlockTab value="contract">
             <CodeBlock allowCopy={false} className={CODE_BLOCK}>
-              {highlight(SWITCH_PRISMA_CONTRACT, "prisma")}
+              {highlight(SWITCH_KUMO_CONTRACT, "prisma")}
             </CodeBlock>
           </CodeBlockTab>
         </CodeBlockTabs>

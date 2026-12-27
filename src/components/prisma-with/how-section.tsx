@@ -1,5 +1,5 @@
 import parse from "html-react-parser";
-import { prisma_highlighter } from "../../lib/shiki_prisma";
+import { kumo_highlighter } from "../../lib/shiki_prisma";
 import styles from "./how-section.module.css";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
@@ -66,7 +66,7 @@ export async function HowSection({
                           <div
                             dangerouslySetInnerHTML={{
                               __html: await (
-                                await prisma_highlighter()
+                                await kumo_highlighter()
                               ).codeToHtml(codeExamples[body.value], {
                                 lang: "typescript",
                                 theme: "prisma-dark",

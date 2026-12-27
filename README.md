@@ -31,13 +31,7 @@ Build the application:
 pnpm build
 ```
 
-Run the production server locally:
-
-```bash
-pnpm start
-```
-
-The production server listens on port `3000`. Production should run `pnpm build && pnpm start`, not `pnpm dev`.
+`pnpm build` writes the static site to `out/`. Production serves those files. Node is used only to build.
 
 ## URL and deployment model
 
@@ -47,16 +41,17 @@ This application has no `basePath`. Static assets use:
 assetPrefix: "/site-static",
 ```
 
-Caddy (or the equivalent public reverse proxy) must forward:
+Caddy (or the equivalent public reverse proxy) must serve:
 
 | Public path | Destination |
 | --- | --- |
-| `/` | This site (`:3000`) |
-| `/site-static/*` | This site's static assets |
+| `/` | This site's `out/` files |
+| `/site-static/*` | This site's static assets (`out/_next` and other prefixed assets) |
 | `/docs/*` | Docs application |
 | `/docs-static/*` | Docs application's static assets |
 | `/blog/*` | Blog application |
 | `/blog-static/*` | Blog application's static assets |
+| `/dataguide/*` | Data Guide |
 
 Production deployments should set:
 
@@ -66,7 +61,7 @@ NEXT_PUBLIC_SITE_ORIGIN=https://dev.kumose.cc
 
 `NEXT_PUBLIC_SITE_ORIGIN` must contain the origin only.
 
-For local development, the default origin is `http://localhost:3000`. Local `/docs` and `/blog` requests succeed only when Caddy (or another proxy) is routing those paths to the other apps.
+For local development, the default origin is `http://localhost:3000`. Local `/docs`, `/blog`, and `/dataguide` requests succeed only when Caddy (or another proxy) is routing those paths.
 
 ## Shared packages
 

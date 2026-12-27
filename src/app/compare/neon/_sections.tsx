@@ -25,7 +25,7 @@ import {
   APART,
   CHECKED,
   CHOOSE_NEON,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   COMPARE_ROWS,
   FAQ,
   NEON_AUTHOR,
@@ -33,7 +33,7 @@ import {
   NEON_TITLE,
   NEON_UPDATED,
   PRICING,
-  PRISMA_FITS,
+  KUMO_FITS,
   WRONG_CHOICE,
 } from "./_content";
 
@@ -180,7 +180,7 @@ function buildNeonPage(minutes: number) {
           competitor: "Neon",
           prisma: "Kumo Postgres",
           competitorItems: CHOOSE_NEON,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
         <p className="max-w-[68ch]">
           Want the whole app, frontend included, hosted next to the database? See{" "}
@@ -252,7 +252,7 @@ function buildNeonPage(minutes: number) {
               is separate app hosting in the same Kumo project.
             </p>
             <ul className={LIST}>
-              {PRISMA_FITS.map((item) => (
+              {KUMO_FITS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

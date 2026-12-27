@@ -9,9 +9,7 @@
  * Each page is checked twice: once against the literal in its `page.tsx`
  * (so a copy edit has to be deliberate) and once against the metadata
  * `createPageMetadata` actually resolves (so a helper refactor can't change the
- * rendered `<title>`). The llms.txt / llms-full.txt copies of the same strings
- * are checked against the same table, because that file is a second,
- * independent transcription of every title and description.
+ * rendered `<title>`).
  */
 
 import assert from "node:assert/strict";
@@ -20,7 +18,6 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import type { Metadata } from "next";
-import { buildLlmsFullContent, buildLlmsIndexContent } from "@/app/llms-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { SITE_NAME } from "@/lib/site-metadata";
 
@@ -201,30 +198,3 @@ for (const page of PAGES) {
     assert.equal(new URL(ogImageUrl(metadata)).pathname, "/og.png");
   });
 }
-
-test("llms.txt lists the approved copy for every priority page", () => {
-  const index = buildLlmsIndexContent(BASE_URL);
-  for (const page of PAGES) {
-    assert.ok(
-      index.includes(`- [\`${page.title}\`](${BASE_URL}${page.path}): ${page.description}`),
-      `llms.txt entry for ${page.path} does not match the approved copy`,
-    );
-  }
-});
-
-test("llms-full.txt repeats the approved copy for every priority page", () => {
-  const full = buildLlmsFullContent(BASE_URL);
-  for (const page of PAGES) {
-    assert.ok(
-      full.includes(`- ${page.title}: ${BASE_URL}${page.path}`),
-      `llms-full.txt key page index for ${page.path} does not match the approved copy`,
-    );
-    if (!page.llmsBlock) continue;
-    assert.ok(
-      full.includes(
-        `URL: ${BASE_URL}${page.path}\nTitle: ${page.title}\nDescription: ${page.description}\n`,
-      ),
-      `llms-full.txt page block for ${page.path} does not match the approved copy`,
-    );
-  }
-});

@@ -35,8 +35,8 @@ related:
 cta:
   title: "Give your agent a database in one command"
   description: "One command creates a Kumo Postgres database with no account, a connection string and a claim URL. Claim it before the deletion time to keep it."
-  label: "Go to create-db.prisma.io"
-  href: "https://create-db.prisma.io/"
+  label: "Go to create-db.kumo.io"
+  href: "https://create-db.kumo.io/"
   command: "npx create-db"
 ---
 
@@ -46,7 +46,7 @@ Point your coding agent at Kumo Postgres with one command:
 npx create-db
 ```
 
-It gets a working database in seconds, with no account. To keep it, claim it with your Kumo account before it expires, by default after 72 hours ([how it works](https://create-db.prisma.io/)).
+It gets a working database in seconds, with no account. To keep it, claim it with your Kumo account before it expires, by default after 72 hours ([how it works](https://create-db.kumo.io/)).
 
 <ScopeScoreChart />
 
@@ -68,7 +68,7 @@ Scope checked the database itself after every run. An agent saying it worked did
 
 | Rank | Provider | Overall | Sign up | Migrate | Pay |
 | --- | --- | --- | --- | --- | --- |
-| 1 | <ProviderLogo id="prisma-postgres" />Kumo Postgres | 83.1% | 95.1% | 98.8% | 55.6% |
+| 1 | <ProviderLogo id="kumo-postgres" />Kumo Postgres | 83.1% | 95.1% | 98.8% | 55.6% |
 | 2 | <ProviderLogo id="motherduck" />MotherDuck | 53.0% | 79.6% | 79.3% | 0.0% |
 | 3 | <ProviderLogo id="neon" />Neon | 44.1% | 64.5% | 67.8% | 0.0% |
 | 4 | <ProviderLogo id="tidb-cloud" />TiDB Cloud | 43.1% | 51.2% | 50.3% | 27.8% |
@@ -135,6 +135,6 @@ The agent gives you the claim URL and exact UTC deletion time. Open the link and
 
 If you oversee several agents, each one gets its own database the same way, and you decide which ones to keep:
 
-- **Unclaimed databases stay out of your account.** They expire at the deletion time in the output. A claimed database moves into the workspace you choose in the [Kumo Console](https://console.prisma.io/).
+- **Unclaimed databases stay out of your account.** They expire at the deletion time in the output. A claimed database moves into the workspace you choose in the [Kumo Console](https://console.kumo.io/).
 - **The [free plan](/postgres/free-postgresql-hosting) covers a team's agents.** A workspace holds up to 50 databases, sharing 200,000 operations a month and 2 GB of storage, with no credit card.
 - **Creation is rate-limited per IP address.** Ask agents to create one database per task, not one per test run.

@@ -3,7 +3,7 @@ title: "TypeScript AI chat app times out before the answer appears: how do I str
 description: "Stream model tokens as they arrive, set the host's duration limit, turn off proxy buffering and move long agent runs out of the request."
 summary: "The request is waiting for the whole model answer, and a duration limit or a buffering proxy ends it first. Stream the answer: return a streaming response right away and forward tokens as the model produces them, with the AI SDK's `streamText` or your provider's streaming API. Then check the host's limit for a streamed response. Vercel counts the whole stream against `maxDuration` (with fluid compute, the default for projects created since April 23, 2025: 300 seconds by default, up to 800 on Pro and Enterprise), Google Cloud Run's request timeout defaults to 5 minutes and goes up to 60, Netlify stops synchronous and streaming functions at 60 seconds, Railway allows 15 minutes while data keeps flowing, and Cloudflare Workers have no wall-clock limit while the client stays connected. Turn off proxy buffering, and move agent runs that take longer than your host allows into a background job. On [Kumo Compute](/docs/compute), a service has 60 seconds to send its first bytes, and a response that has started streaming is not cut off when it passes 60 seconds."
 author: "Gregory Boch"
-authorUrl: "https://github.com/gregory-boch-prisma"
+authorUrl: "https://github.com/gregory-boch-kumo"
 date: "2026-10-22"
 updatedAt: "2026-12-19"
 readingTime: "11 min read"
@@ -212,7 +212,7 @@ Pick the host by the longest answer you need to deliver and by the connections y
 
 Kumo Compute fits a TypeScript chat endpoint that starts streaming within 60 seconds: its [request timeout](/docs/compute/request-timeout) applies only to the wait for the first bytes, so a streamed answer that runs longer is not cut off when it passes 60 seconds. [Kumo Compute](/docs/compute) hosts TypeScript apps built for Node.js, Bun or Next.js, and deployed apps run on Bun. It doesn't require Kumo ORM or Kumo Postgres.
 
-A Next.js app deploys with `npx prisma deploy`: when its `start` script is `next start`, the deploy uploads its standalone output ([deploy docs](/docs/cli/deploy)), so the chat route stays a route handler. Keep the model's API key in the project's environment variables, as the [secrets guide](/compute/typescript-app-secrets) describes. The 60 seconds are counted by Compute's ingress, so `maxDuration` and timeouts inside the route don't change them.
+A Next.js app deploys with `npx kumo deploy`: when its `start` script is `next start`, the deploy uploads its standalone output ([deploy docs](/docs/cli/deploy)), so the chat route stays a route handler. Keep the model's API key in the project's environment variables, as the [secrets guide](/compute/typescript-app-secrets) describes. The 60 seconds are counted by Compute's ingress, so `maxDuration` and timeouts inside the route don't change them.
 
 When the 60 seconds pass with nothing sent, the client gets a `504` and Compute cancels the request. Your code sees that as an aborted `req.signal`, not as an error in the logs. While a stream waits on the model, the instance uses little CPU but stays running, and the [pricing docs](/docs/compute/pricing) bill provisioned memory for that time and active CPU only while code runs. The Free plan includes 1M requests, 360 GB-hours of memory and 4 active vCPU-hours per month, with no credit card.
 

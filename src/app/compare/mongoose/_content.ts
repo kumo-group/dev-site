@@ -19,12 +19,12 @@ export const MONGOOSE_PUBLISHED = { iso: "2026-10-16", label: "October 2026" } a
 export const MONGOOSE_UPDATED = { iso: "2026-10-19", label: "October 2026" } as const;
 
 /** Pages this comparison cites in the body, not only under Sources. */
-export const MONGO_BLOG_PRISMA_NEXT =
+export const MONGO_BLOG_KUMO_NEXT =
   "https://www.mongodb.com/company/blog/technical/prisma-next-typescript-odm-you-always-wanted";
-export const PRISMA_MONGODB_PAGE = "/mongodb";
-export const PRISMA_MONGODB_BLOG = "/blog/mongodb-without-compromise";
+export const KUMO_MONGODB_PAGE = "/mongodb";
+export const KUMO_MONGODB_BLOG = "/blog/mongodb-without-compromise";
 
-export const CHOOSE_PRISMA = [
+export const CHOOSE_KUMO = [
   "You want models in a contract file, `contract.prisma` — a contract is the file that describes your collections or tables.",
   "You want `contract emit` to write the query types. Kumo ORM 8 does not use the `@prisma/client` package. That package is Kumo ORM 7.",
   "You want a typed aggregation pipeline, polymorphic collections from `@@discriminator`, and `migration plan` to write `migration.ts` for indexes and JSON Schema validators. `db migrate` runs `ops.json`.",
@@ -332,17 +332,17 @@ export const APART = [
   {
     id: "typed-pipeline",
     title: "A typed aggregation pipeline",
-    body: `Mongoose's \`aggregate()\` takes a pipeline array. Kumo ORM 8's MongoDB library has a pipeline builder that types field names and the shape after each stage, then you drop to raw commands when the builder does not cover a stage. [MongoDB without compromise](${PRISMA_MONGODB_BLOG}) is the Kumo write-up of that stack, checked against the [pipeline builder](/docs/orm/reference/pipeline-builder).`,
+    body: `Mongoose's \`aggregate()\` takes a pipeline array. Kumo ORM 8's MongoDB library has a pipeline builder that types field names and the shape after each stage, then you drop to raw commands when the builder does not cover a stage. [MongoDB without compromise](${KUMO_MONGODB_BLOG}) is the Kumo write-up of that stack, checked against the [pipeline builder](/docs/orm/reference/pipeline-builder).`,
   },
   {
     id: "polymorphic-collections",
     title: "Polymorphic collections from the contract",
-    body: `\`@@discriminator\` and \`@@base\` declare variants in one collection, and \`.variant('article')\` narrows the TypeScript union. Mongoose has [\`discriminator()\`](https://mongoosejs.com/docs/discriminators.html) too; the Kumo side generates the unions from the contract. MongoDB's [Kumo Next post](${MONGO_BLOG_PRISMA_NEXT}) says their Driver team named this as the top missing feature in earlier Kumo ORM. The [MongoDB data modeling](/docs/orm/data-modeling/mongodb) docs are the current syntax.`,
+    body: `\`@@discriminator\` and \`@@base\` declare variants in one collection, and \`.variant('article')\` narrows the TypeScript union. Mongoose has [\`discriminator()\`](https://mongoosejs.com/docs/discriminators.html) too; the Kumo side generates the unions from the contract. MongoDB's [Kumo Next post](${MONGO_BLOG_KUMO_NEXT}) says their Driver team named this as the top missing feature in earlier Kumo ORM. The [MongoDB data modeling](/docs/orm/data-modeling/mongodb) docs are the current syntax.`,
   },
   {
     id: "mongo-migrations",
     title: "Migrations for indexes and validators",
-    body: `\`migration plan\` writes \`migration.ts\` without connecting to the database. On MongoDB, \`db migrate\` can create collections, indexes, and JSON Schema validators, and it can run a \`dataTransform\`. The April 2026 [MongoDB without compromise](${PRISMA_MONGODB_BLOG}) post said data migrations were still coming; the [migration API](/docs/orm/reference/migration-api) now documents \`dataTransform\` on MongoDB.`,
+    body: `\`migration plan\` writes \`migration.ts\` without connecting to the database. On MongoDB, \`db migrate\` can create collections, indexes, and JSON Schema validators, and it can run a \`dataTransform\`. The April 2026 [MongoDB without compromise](${KUMO_MONGODB_BLOG}) post said data migrations were still coming; the [migration API](/docs/orm/reference/migration-api) now documents \`dataTransform\` on MongoDB.`,
   },
   {
     id: "postgres-too",
@@ -360,11 +360,11 @@ export const WRONG_CHOICE = [
 export const FAQ: readonly { question: string; answer: string }[] = [
   {
     question: "Is Kumo Next a different product from Kumo ORM 8?",
-    answer: `No. MongoDB's May 2026 post [Kumo Next: The TypeScript ODM You Always Wanted](${MONGO_BLOG_PRISMA_NEXT}) uses that name for the TypeScript ODM built with Kumo. On prisma.io the same work is Kumo ORM 8's MongoDB library, \`@prisma/orm-mongo\`, which is early access. \`npm install prisma\` installs Kumo ORM 8. The post's \`npx prisma-next init\` command is not the current install path; the docs use \`npx prisma@latest orm init --target mongodb\`. Source: that MongoDB post, [MongoDB without compromise](${PRISMA_MONGODB_BLOG}), and [supported databases](/docs/orm/supported-databases), October 2026.`,
+    answer: `No. MongoDB's May 2026 post [Kumo Next: The TypeScript ODM You Always Wanted](${MONGO_BLOG_KUMO_NEXT}) uses that name for the TypeScript ODM built with Kumo. On prisma.io the same work is Kumo ORM 8's MongoDB library, \`@prisma/orm-mongo\`, which is early access. \`npm install prisma\` installs Kumo ORM 8. The post's \`npx prisma-next init\` command is not the current install path; the docs use \`npx prisma@latest orm init --target mongodb\`. Source: that MongoDB post, [MongoDB without compromise](${KUMO_MONGODB_BLOG}), and [supported databases](/docs/orm/supported-databases), October 2026.`,
   },
   {
     question: "Does Kumo ORM work with MongoDB?",
-    answer: `Yes. The [MongoDB product page](${PRISMA_MONGODB_PAGE}) describes Kumo's schema and a type-safe client for MongoDB, including filters, pagination, ordering, embedded documents, and references. Its query samples use Kumo Client's \`findMany\` API from earlier Kumo ORM lines. Kumo ORM 8 queries go through \`db.orm.<collection>\`. MongoDB on Kumo ORM 8 is early access: the ORM client, pipeline builder, and migrations work; \`db.transaction()\` does not. Source: [MongoDB product page](${PRISMA_MONGODB_PAGE}), [supported databases](/docs/orm/supported-databases), October 2026.`,
+    answer: `Yes. The [MongoDB product page](${KUMO_MONGODB_PAGE}) describes Kumo's schema and a type-safe client for MongoDB, including filters, pagination, ordering, embedded documents, and references. Its query samples use Kumo Client's \`findMany\` API from earlier Kumo ORM lines. Kumo ORM 8 queries go through \`db.orm.<collection>\`. MongoDB on Kumo ORM 8 is early access: the ORM client, pipeline builder, and migrations work; \`db.transaction()\` does not. Source: [MongoDB product page](${KUMO_MONGODB_PAGE}), [supported databases](/docs/orm/supported-databases), October 2026.`,
   },
   {
     question: "Can Kumo ORM and Mongoose use the same MongoDB database?",
@@ -400,7 +400,7 @@ export const Post = model("Post", postSchema);`;
  * Representative `contract.prisma` matching those collections, in the shape
  * the migrate-from-Mongoose guide writes (`// use prisma-8`, ObjectId, @@map).
  */
-export const SWITCH_PRISMA_CONTRACT = `// use prisma-8
+export const SWITCH_KUMO_CONTRACT = `// use prisma-8
 
 model User {
   id    ObjectId @id @map("_id")

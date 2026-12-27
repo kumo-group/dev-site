@@ -232,7 +232,7 @@ export const PRICING_ALTERNATIVES = [
 //
 // The cost is the 2026-07-30 doc's $72–90 (V2 had $70–90). The home page
 // scenario card (pricing-scale.tsx) uses the same figure.
-export const PRISMA = {
+export const KUMO = {
   name: "Kumo Pro",
   cost: "$72–90",
   rows: [
@@ -255,12 +255,12 @@ function costMidpoint(cost: string): number | null {
   return nums.reduce((a, b) => a + b, 0) / nums.length;
 }
 
-const COSTS = [...ALTERNATIVES.map((a) => a.cost), PRISMA.cost];
+const COSTS = [...ALTERNATIVES.map((a) => a.cost), KUMO.cost];
 const MAX_COST = Math.max(...COSTS.map((c) => costMidpoint(c) ?? 0));
 
 // The bars on /pricing scale to its own widest column (Netlify).
 const PAGE_MAX_COST = Math.max(
-  ...[...PRICING_ALTERNATIVES.map((a) => a.cost), PRISMA.cost].map((c) => costMidpoint(c) ?? 0),
+  ...[...PRICING_ALTERNATIVES.map((a) => a.cost), KUMO.cost].map((c) => costMidpoint(c) ?? 0),
 );
 
 function costFraction(cost: string): number | null {
@@ -277,8 +277,8 @@ function costFraction(cost: string): number | null {
 // next to a Supabase column that is only ~1.5x more expensive, so it would read
 // as a claim about Supabase. The multiple only ever describes the widest
 // column, so it says which one that is.
-const PRISMA_MID = costMidpoint(PRISMA.cost);
-export const SAVINGS_MULTIPLE = PRISMA_MID && MAX_COST ? Math.round(MAX_COST / PRISMA_MID) : null;
+const KUMO_MID = costMidpoint(KUMO.cost);
+export const SAVINGS_MULTIPLE = KUMO_MID && MAX_COST ? Math.round(MAX_COST / KUMO_MID) : null;
 export const WIDEST = ALTERNATIVES.reduce((a, b) =>
   (costMidpoint(b.cost) ?? 0) > (costMidpoint(a.cost) ?? 0) ? b : a,
 );
@@ -319,7 +319,7 @@ const LOGOS: Record<string, { src: string; onDark?: string; darkMark?: true }[]>
 export function PricingComparison() {
   const columns = [
     ...PRICING_ALTERNATIVES,
-    { ...PRISMA, id: "prisma", pending: false, compareHref: null },
+    { ...KUMO, id: "prisma", pending: false, compareHref: null },
   ];
   return (
     <section id="compare" className="scroll-mt-24 bg-background px-4 py-16 sm:px-8 sm:py-24">

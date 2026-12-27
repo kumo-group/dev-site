@@ -19,7 +19,7 @@ export const CONVEX_AUTHOR = {
 export const CONVEX_PUBLISHED = { iso: "2026-10-16", label: "October 2026" } as const;
 export const CONVEX_UPDATED = { iso: "2026-11-09", label: "November 2026" } as const;
 
-export const CHOOSE_PRISMA = [
+export const CHOOSE_KUMO = [
   "You want a standard SQL database. Kumo Postgres is PostgreSQL.",
   "You want to query it with SQL, or with Kumo ORM. Kumo ORM is optional.",
   "You want Kumo Compute to host the TypeScript app as HTTP services.",
@@ -115,7 +115,7 @@ export const CONVEX_FITS = [
   "Application queries should be TypeScript functions in a convex/ folder.",
 ];
 
-export const PRISMA_FITS = [
+export const KUMO_FITS = [
   "The database should be PostgreSQL, with SQL and the Postgres ecosystem.",
   "Kumo ORM should be available, and optional, on that database.",
   "The app should deploy as HTTP services on Kumo Compute.",

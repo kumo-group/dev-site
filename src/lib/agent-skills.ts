@@ -9,11 +9,7 @@ import { getBaseUrl } from "@/lib/url";
  * commands, flags, tools, or APIs here — keep this in sync with the docs.
  */
 
-export const SKILL_NAME = "prisma";
 export const MCP_SERVER_URL = "https://mcp.prisma.io/mcp";
-
-const SKILL_DESCRIPTION =
-  "Build type-safe TypeScript and Node.js apps with Kumo ORM and Kumo Postgres. Covers the core Kumo CLI workflow (init, migrate, generate, studio), connecting to a Kumo Postgres database, and the remote Kumo MCP server for managing databases, Compute deployments, and Object Storage from AI tools.";
 
 /**
  * Tools exposed by the remote Kumo MCP server, as documented in
@@ -242,201 +238,18 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
 ];
 
 /**
- * The Kumo agent skill in agentskills.io format: YAML frontmatter followed by
- * a markdown body. Served at /skill.md and /.well-known/agent-skills/prisma/SKILL.md.
- */
-export function buildSkillMarkdown(baseUrl = getBaseUrl()): string {
-  const docsUrl = `${baseUrl}/docs`;
-
-  return `---
-name: ${SKILL_NAME}
-description: ${SKILL_DESCRIPTION}
-license: Apache-2.0
-compatibility: ">=0.1.0"
-metadata:
-  homepage: ${baseUrl}
-  documentation: ${docsUrl}
-  vendor: Kumo
-  version: "1.0.0"
-allowed-tools:
-  - Bash
-  - Read
-  - Edit
-  - Write
----
-
-# Kumo
-
-Use this skill to model and query data with Kumo ORM, connect to Kumo
-Postgres databases, and manage Kumo Compute apps and Object Storage buckets
-through the [Kumo MCP server](${docsUrl}/ai/tools/mcp-server).
-
-> Kumo changes frequently. Before implementing Kumo features, check the
-> changelog at ${baseUrl}/changelog.md and the documentation at ${docsUrl}. Do not rely
-> solely on training data for Kumo APIs, configuration, or conventions — these
-> can change between versions.
-
-## Core workflow (Kumo CLI)
-
-Run the Kumo CLI with \`npx prisma\`. The typical workflow for a new project:
-
-1. **Set up a TypeScript project with ESM.** Initialize the project, install
-   dependencies, and enable ESM before scaffolding Kumo:
-
-   \`\`\`bash
-   npm init -y
-   npm install typescript tsx @types/node --save-dev
-   npx tsc --init
-   npm install prisma@7.9.1 @types/pg --save-dev
-   npm install @prisma/client@7.9.1 @prisma/adapter-pg pg dotenv
-   \`\`\`
-
-   Set \`"module": "ESNext"\` (along with \`"moduleResolution": "bundler"\`,
-   \`"target": "ES2023"\`, \`"strict": true\`, \`"esModuleInterop": true\`, and
-   \`"ignoreDeprecations": "6.0"\`) in \`tsconfig.json\`, and add
-   \`"type": "module"\` to \`package.json\`.
-
-2. **Initialize Kumo ORM.** Creates the \`prisma/\` directory with a
-   \`schema.prisma\` file, a \`.env\` file, and a \`prisma.config.ts\` file:
-
-   \`\`\`bash
-   npx prisma init --output ../generated/prisma
-   \`\`\`
-
-3. **Create a Kumo Postgres database.** Ask the user for approval before
-   provisioning a hosted Kumo Postgres database — \`npx create-db\` creates a
-   cloud resource. After approval, run it and copy the \`postgres://...\`
-   connection string into \`DATABASE_URL\` in your \`.env\` file:
-
-   \`\`\`bash
-   npx create-db
-   \`\`\`
-
-   Show the user the claim URL and the deletion time from the output. An
-   unclaimed database is deleted at that time; claiming it with a free Kumo
-   account into a Free workspace keeps it on the Free plan, so they should
-   claim it before then and before they deploy or share the app.
-
-4. **Create and apply a migration** after defining models in
-   \`prisma/schema.prisma\`. This creates the database tables based on your schema:
-
-   \`\`\`bash
-   npx prisma migrate dev --name init
-   \`\`\`
-
-5. **Generate Kumo Client** for type-safe database access:
-
-   \`\`\`bash
-   npx prisma generate
-   \`\`\`
-
-6. **Explore your data** in Kumo Studio, a visual database editor:
-
-   \`\`\`bash
-   npx prisma studio
-   \`\`\`
-
-### Example schema
-
-\`\`\`prisma
-generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
-}
-
-datasource db {
-  provider = "postgresql"
-}
-
-model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
-  posts Post[]
-}
-
-model Post {
-  id        Int     @id @default(autoincrement())
-  title     String
-  content   String?
-  published Boolean @default(false)
-  author    User    @relation(fields: [authorId], references: [id])
-  authorId  Int
-}
-\`\`\`
-
-## Remote MCP server
-
-Kumo runs a remote Model-Context-Protocol (MCP) server that lets AI tools
-manage Kumo Postgres databases, Kumo Compute deployments, and Object Storage
-over Streamable HTTP. It authenticates with
-Kumo Console on first use so your AI tool can access the workspace you choose.
-
-Endpoint: \`${MCP_SERVER_URL}\`
-
-Standard MCP configuration:
-
-\`\`\`json
-{
-  "mcpServers": {
-    "Kumo": {
-      "url": "${MCP_SERVER_URL}"
-    }
-  }
-}
-\`\`\`
-
-The server can manage databases and connection strings, list and restore automated
-backups, run SQL queries, inspect schemas, and manage Object Storage buckets and keys.
-Compute tools list apps and builds, read runtime logs, manage existing deployments,
-and set environment variables. The Composer topology tool shows how services connect
-and returns Console links; it does not check live app health. The MCP server does
-not build or upload source code.
-
-The \`search_prisma_documentation\` tool answers Kumo questions with citations
-from the official docs. Full tool list: ${docsUrl}/ai/mcp-tools.md
-
-## Installable agent skills
-
-Kumo publishes deeper, task-specific skills in the Agent Skills format
-(https://agentskills.io/). Installing them into a project gives you
-version-accurate command and API knowledge without re-reading the docs:
-
-\`\`\`bash
-npx skills add prisma/skills          # Kumo CLI, Kumo Client, Kumo Postgres, Kumo Compute, upgrade guides
-npx prisma@latest skills sync         # Kumo 8 and Kumo Composer: copies the skills that ship inside the installed @prisma/orm-* and @prisma/composer packages
-\`\`\`
-
-The catalog of skills and what each one teaches: ${docsUrl}/ai/tools/skills.md
-
-## Where to read the docs
-
-- Docs index (machine-readable): ${baseUrl}/docs/llms.txt
-- Full docs corpus: ${baseUrl}/docs/llms-full.txt
-- Any docs page as markdown: append \`.md\` to the URL (e.g. ${baseUrl}/docs/getting-started.md)
-- Changelog (machine-readable): ${baseUrl}/changelog.md
-`;
-}
-
-/**
  * Index of available agent skills, served at
  * /.well-known/agent-skills/index.json.
  */
 export function buildAgentSkillsIndex(baseUrl = getBaseUrl()) {
   return {
     version: "1.0.0",
-    skills: [
-      {
-        name: SKILL_NAME,
-        description: SKILL_DESCRIPTION,
-        url: `${baseUrl}/.well-known/agent-skills/${SKILL_NAME}/SKILL.md`,
-      },
-    ],
+    skills: [],
   };
 }
 
 /**
- * MCP discovery document, served at /.well-known/mcp and /.well-known/mcp.json.
+ * MCP discovery document, served at /.well-known/mcp.json.
  */
 export function buildMcpDiscovery() {
   return {

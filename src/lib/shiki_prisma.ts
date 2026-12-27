@@ -1,7 +1,7 @@
 import { createHighlighter, type ThemeRegistration } from "shiki";
 
 // fixed-colour-begin: this code sits on a terminal, dark in both themes
-const prismaTheme: ThemeRegistration = {
+const kumoTheme: ThemeRegistration = {
   name: "prisma-dark",
   type: "dark",
   colors: {
@@ -210,12 +210,12 @@ const prismaTheme: ThemeRegistration = {
 };
 // fixed-colour-end
 
-let prisma_highlighter: Awaited<ReturnType<typeof createHighlighter>> | null = null;
+let kumo_highlighter: Awaited<ReturnType<typeof createHighlighter>> | null = null;
 
 async function getHighlighter() {
-  if (!prisma_highlighter) {
-    prisma_highlighter = await createHighlighter({
-      themes: [prismaTheme],
+  if (!kumo_highlighter) {
+    kumo_highlighter = await createHighlighter({
+      themes: [kumoTheme],
       langs: [
         "typescript",
         "javascript",
@@ -230,7 +230,7 @@ async function getHighlighter() {
       ],
     });
   }
-  return prisma_highlighter;
+  return kumo_highlighter;
 }
 
-export { getHighlighter as prisma_highlighter };
+export { getHighlighter as kumo_highlighter };

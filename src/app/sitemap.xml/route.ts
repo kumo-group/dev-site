@@ -1,7 +1,6 @@
 import { getHostSitemapUrls, renderSitemapIndexXml } from "@/lib/sitemap";
 
-// Built once per deploy, with the Data Guide's sitemaps as its index lists
-// them at build time (see `getDataguideSitemapPaths`).
+// Built once per deploy, with the Data Guide's fallback sitemap paths.
 export const dynamic = "force-static";
 
 /** Render the sitemap index as static XML. */

@@ -21,7 +21,7 @@ export const VERCEL_NEON_DRIZZLE_AUTHOR = {
 export const VERCEL_NEON_DRIZZLE_PUBLISHED = { iso: "2026-10-19", label: "October 2026" } as const;
 export const VERCEL_NEON_DRIZZLE_UPDATED = { iso: "2026-11-09", label: "November 2026" } as const;
 
-export const CHOOSE_PRISMA = [
+export const CHOOSE_KUMO = [
   "You want fewer integrations to manage. The ORM, the database, and the hosting come from one platform.",
   "You want each preview and staging environment to own its app services and its database.",
   "You use coding agents throughout development. They work from one Kumo schema, one CLI, and one API.",
@@ -103,7 +103,7 @@ export const COMBO_FITS = [
   "You want preview databases that start as copy-on-write clones of your Neon default branch.",
 ];
 
-export const PRISMA_FITS = [
+export const KUMO_FITS = [
   "You want fewer integrations to manage. The ORM, the database, and the hosting come from one platform.",
   "You use coding agents throughout development. They work from one Kumo schema, one CLI, and one API.",
   "You want each preview and staging environment to own its app services and its database.",

@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeToggle } from "@kumo-group/docs-ui/components/theme-toggle";
 import { UnifiedSearchTrigger } from "@kumo-group/docs-ui/components/unified-search";
 import { useScrollThreshold } from "@kumo-group/docs-ui/hooks/use-scroll-threshold";
 
@@ -166,6 +167,11 @@ export function Header() {
 
         <div className="hidden lg:flex items-center gap-3">
           <UnifiedSearchTrigger />
+          <ThemeToggle
+            aria-label="Colour theme"
+            className="border-border"
+            activeClassName="bg-prism-cyan-50 text-prism-cyan-600 dark:bg-prism-cyan-950 dark:text-prism-cyan-500"
+          />
           <Button variant="ghost" asChild className="spectrum-ink-text">
             <a
               href="https://console.prisma.io/login"
@@ -200,6 +206,11 @@ export function Header() {
 
         <div className="flex items-center gap-2 lg:hidden">
           <UnifiedSearchTrigger />
+          <ThemeToggle
+            aria-label="Colour theme"
+            className="border-border"
+            activeClassName="bg-prism-cyan-50 text-prism-cyan-600 dark:bg-prism-cyan-950 dark:text-prism-cyan-500"
+          />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild className="lg:hidden">
               {/* Icon-only, so it needs a name for screen readers. The before:

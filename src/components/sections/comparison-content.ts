@@ -45,7 +45,7 @@ export const VENDOR_TRANSCRIPT: Transcript = {
     "Two accounts, two consoles, and a connection string your agent copies from one into the other.",
 };
 
-export const PRISMA_TRANSCRIPT: Transcript = {
+export const KUMO_TRANSCRIPT: Transcript = {
   name: "Kumo",
   meta: "1 command",
   lines: [

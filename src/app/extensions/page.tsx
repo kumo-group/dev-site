@@ -12,8 +12,6 @@ import { NpmMark } from "@/components/extensions/npm-mark";
 import { ExtensionsDirectory } from "@/components/extensions/directory";
 import { FeaturedExtensions } from "@/components/extensions/featured";
 import { LINK_UNDERLINE } from "@/components/extensions/extension-card";
-import { getMonthlyDownloadsFor } from "@/lib/extensions/downloads";
-import { isBlogPostPublished, PRISMA_ORM_8_POST } from "@/lib/blog-post-published";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { createCollectionPageStructuredData } from "@/lib/structured-data";
 
@@ -81,12 +79,8 @@ const BUILD_YOUR_OWN = [
 ];
 
 // /extensions: the changelog's header over a marketplace-style directory.
-export default async function ExtensionsPage() {
-  const [downloads, launchPostLive] = await Promise.all([
-    getMonthlyDownloadsFor(extensions.map((entry) => entry.package)),
-    // The lead links "Kumo ORM 8" to its launch post once the post is published.
-    isBlogPostPublished(PRISMA_ORM_8_POST),
-  ]);
+export default function ExtensionsPage() {
+  const downloads = {};
 
   return (
     <>
@@ -96,17 +90,9 @@ export default async function ExtensionsPage() {
         title="Extensions"
         lead={
           <>
-            Extensions add to{" "}
-            {launchPostLive ? (
-              <a href={PRISMA_ORM_8_POST} className={`text-foreground underline ${LINK_UNDERLINE}`}>
-                Kumo ORM 8
-              </a>
-            ) : (
-              "Kumo ORM 8"
-            )}
-            : support for a database, new column types with their indexes and queries, and
-            middleware. Each one is an npm package. How extensions work shows how to install one and
-            add it to your project.
+            Extensions add to Kumo ORM 8: support for a database, new column types with their
+            indexes and queries, and middleware. Each one is an npm package. How extensions work
+            shows how to install one and add it to your project.
           </>
         }
       >

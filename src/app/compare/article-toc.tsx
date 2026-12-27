@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { PageAiActions } from "./page-ai-actions";
 
 /** A short label for one or more consecutive sections; `id` is the link target. */
 export type TocItem = { id: string; label: string; also?: readonly string[] };
@@ -119,24 +118,13 @@ function TocList({
  * The sticky right-hand list, matching the docs' table of contents. Copy and
  * the AI marks sit above “On this page”; spacing matches the pre-compression rail.
  */
-export function ArticleToc({
-  items,
-  markdownPath,
-}: {
-  items: readonly TocItem[];
-  markdownPath?: string;
-}) {
+export function ArticleToc({ items }: { items: readonly TocItem[] }) {
   const [active, choose] = useActiveItem(items);
   return (
     <nav
       aria-label="On this page"
       className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto"
     >
-      {markdownPath ? (
-        <div className="mb-5">
-          <PageAiActions markdownPath={markdownPath} />
-        </div>
-      ) : null}
       <p className="mb-3 text-[0.8125rem] font-medium text-foreground">On this page</p>
       <TocList items={items} active={active} onChoose={choose} />
     </nav>
@@ -144,13 +132,7 @@ export function ArticleToc({
 }
 
 /** The same list folded into a disclosure for narrow screens; it closes after a pick. */
-export function ArticleTocDisclosure({
-  items,
-  markdownPath,
-}: {
-  items: readonly TocItem[];
-  markdownPath?: string;
-}) {
+export function ArticleTocDisclosure({ items }: { items: readonly TocItem[] }) {
   const [active, choose] = useActiveItem(items);
   const details = useRef<HTMLDetailsElement>(null);
   return (
@@ -163,11 +145,6 @@ export function ArticleTocDisclosure({
         />
       </summary>
       <nav aria-label="On this page" className="px-4 pt-1 pb-3">
-        {markdownPath ? (
-          <div className="mb-3">
-            <PageAiActions markdownPath={markdownPath} />
-          </div>
-        ) : null}
         <TocList
           items={items}
           active={active}

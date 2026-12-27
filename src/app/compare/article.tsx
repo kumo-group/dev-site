@@ -26,19 +26,6 @@ const SECTION_H2 = "font-heading text-2xl font-medium";
  * An item can stand for several consecutive sections; it stays marked while
  * any of them is being read.
  */
-const AI_MARKDOWN: Partial<Record<ComparisonSlug, string>> = {
-  kysely: "/compare/kysely.md",
-  mongoose: "/compare/mongoose.md",
-  convex: "/compare/convex.md",
-  neon: "/compare/neon.md",
-  "neon-vs-planetscale": "/compare/neon-vs-planetscale.md",
-  "neon-vs-supabase": "/compare/neon-vs-supabase.md",
-  "planetscale-vs-supabase": "/compare/planetscale-vs-supabase.md",
-  planetscale: "/compare/planetscale.md",
-  supabase: "/compare/supabase.md",
-  "vercel-neon-drizzle": "/compare/vercel-neon-drizzle.md",
-};
-
 const RIVAL_TOC: readonly TocItem[] = [
   { id: "choose", label: "When to choose" },
   { id: "feature-table", label: "Features" },
@@ -345,7 +332,7 @@ export function CompareArticle({ slug, children }: { slug: ComparisonSlug; child
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,760px)_220px] lg:justify-center lg:gap-14 xl:gap-20">
           <div className="min-w-0 max-w-3xl">
             <div className="mb-10 lg:hidden">
-              <ArticleTocDisclosure items={TOC[slug]} markdownPath={AI_MARKDOWN[slug]} />
+              <ArticleTocDisclosure items={TOC[slug]} />
             </div>
             <div className={PROSE}>{body}</div>
             {closing}
@@ -373,7 +360,7 @@ export function CompareArticle({ slug, children }: { slug: ComparisonSlug; child
             </nav>
           </div>
           <aside className="hidden lg:block">
-            <ArticleToc items={TOC[slug]} markdownPath={AI_MARKDOWN[slug]} />
+            <ArticleToc items={TOC[slug]} />
           </aside>
         </div>
       </div>

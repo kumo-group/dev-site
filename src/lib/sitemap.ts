@@ -4,7 +4,7 @@ import { getBaseUrl } from "@/lib/url";
 import { isLandingPath } from "@/lib/landing-routes";
 import { extensions } from "@kumo-group/docs-ui/data/extensions";
 import { getAnswerEntries } from "./answer-page-content";
-import { getDataguideSitemapPaths } from "./sitemap-dataguide";
+import { DATAGUIDE_FALLBACK_SITEMAP_PATHS } from "./sitemap-dataguide";
 import { getGitFileDates, getRouteLastModified } from "./sitemap-lastmod";
 import { collectPageRoutes } from "./sitemap-routes";
 
@@ -32,8 +32,8 @@ function escapeXml(value: string): string {
 /** Build absolute URLs for the top-level sitemap index. */
 export async function getHostSitemapUrls(baseUrl = getBaseUrl()): Promise<string[]> {
   // A sitemap index may not list another index, so the Data Guide's child
-  // sitemaps go here, read from its own index (see `@/lib/sitemap-dataguide`).
-  const pathnames = [...HOST_SITEMAPS, ...(await getDataguideSitemapPaths())];
+  // sitemaps go here (see `@/lib/sitemap-dataguide`).
+  const pathnames = [...HOST_SITEMAPS, ...DATAGUIDE_FALLBACK_SITEMAP_PATHS];
   return pathnames.map((pathname) => new URL(pathname, baseUrl).toString());
 }
 

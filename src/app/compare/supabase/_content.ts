@@ -20,7 +20,7 @@ export const SUPABASE_AUTHOR = {
 export const SUPABASE_PUBLISHED = { iso: "2026-10-19", label: "October 2026" } as const;
 export const SUPABASE_UPDATED = { iso: "2026-12-23", label: "December 2026" } as const;
 
-export const CHOOSE_PRISMA = [
+export const CHOOSE_KUMO = [
   "You want managed Postgres that any Postgres client can use (pg, Drizzle, Kysely or [Kumo ORM](/docs/orm)), with a first-party ORM on the same platform if you want one.",
   "You want [Kumo Compute](/docs/compute) to host the TypeScript app as HTTP services next to [Kumo Postgres](/docs/postgres).",
   "You want a [preview branch](/docs/compute/branching) that can own its app services and database.",
@@ -138,7 +138,7 @@ export const SUPABASE_FITS = [
   "Point-in-time recovery is available as a $100 per month add-on per 7 days of retention.",
 ];
 
-export const PRISMA_FITS = [
+export const KUMO_FITS = [
   "The database should be PostgreSQL, with SQL and the Postgres ecosystem.",
   "Any Postgres client should work with the database, with Kumo ORM available but optional.",
   "The TypeScript app should deploy as HTTP services on Kumo Compute, in the same Kumo project as the database.",

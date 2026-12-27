@@ -6,7 +6,7 @@ import { prismBands } from "@/components/brand/prism-ray";
 import { Texture } from "@/components/brand/texture";
 import { ConsoleIllustration } from "@/components/sections/console-illustration";
 import { HeroBackdrop } from "@/components/sections/hero-backdrop";
-import { getLiveProof } from "@/lib/github-stars";
+import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 // Spectrum gradient matching the brand CTA glow (see prism-button.tsx).
@@ -28,10 +28,8 @@ const CHECKS = [
 // triple-band prism ray, disperses into a spectral wash behind the copy, and
 // recombines into the product below. The page returns to plain white outside
 // the panel.
-export async function HeroHome() {
-  // Shared with /contact's hero (siteConfig.proof), with the live GitHub star
-  // count swapped in; see lib/github-stars.ts.
-  const proof = await getLiveProof();
+export function HeroHome() {
+  const proof = siteConfig.proof;
 
   return (
     <section className="bg-background px-3 pt-3 sm:px-4 sm:pt-4">

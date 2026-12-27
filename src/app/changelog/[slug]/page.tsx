@@ -66,6 +66,8 @@ const components = {
   ),
 };
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getContentSlugs("changelog").map((slug) => ({ slug }));
 }

@@ -25,13 +25,13 @@ import {
   APART,
   CHECKED,
   CHOOSE_COMBO,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   COMBO_FITS,
   COMPARE_ROWS,
   DRIZZLE_ORM_COMPARE_PATH,
   FAQ,
   PRICING,
-  PRISMA_FITS,
+  KUMO_FITS,
   VERCEL_NEON_DRIZZLE_AUTHOR,
   VERCEL_NEON_DRIZZLE_TITLE,
   VERCEL_NEON_DRIZZLE_UPDATED,
@@ -162,7 +162,7 @@ function buildVercelNeonDrizzlePage(minutes: number) {
           competitor: "Vercel + Neon + Drizzle",
           prisma: "Kumo",
           competitorItems: CHOOSE_COMBO,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
       </section>
 
@@ -260,7 +260,7 @@ function buildVercelNeonDrizzlePage(minutes: number) {
               manage all three, for developers and coding agents alike.
             </p>
             <ul className={LIST}>
-              {PRISMA_FITS.map((item) => (
+              {KUMO_FITS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

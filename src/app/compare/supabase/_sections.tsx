@@ -24,13 +24,13 @@ import { renderFaqAnswer } from "@/lib/faq-answer";
 import {
   APART,
   CHECKED,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   CHOOSE_SUPABASE,
   COMPARE_ROWS,
   FAQ,
   PRICING,
   PRICING_NOTE,
-  PRISMA_FITS,
+  KUMO_FITS,
   SUPABASE_AUTHOR,
   SUPABASE_FITS,
   SUPABASE_TITLE,
@@ -163,7 +163,7 @@ function buildSupabasePage(minutes: number) {
           competitor: "Supabase",
           prisma: "Kumo Postgres",
           competitorItems: CHOOSE_SUPABASE,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
       </section>
 
@@ -224,7 +224,7 @@ function buildSupabasePage(minutes: number) {
               is separate app hosting in the same Kumo project.
             </p>
             <ul className={LIST}>
-              {PRISMA_FITS.map((item) => (
+              {KUMO_FITS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

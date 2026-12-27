@@ -25,7 +25,7 @@ import {
   APART,
   CHECKED,
   CHOOSE_PLANETSCALE,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   COMPARE_ROWS,
   FAQ,
   PLANETSCALE_AUTHOR,
@@ -33,7 +33,7 @@ import {
   PLANETSCALE_TITLE,
   PLANETSCALE_UPDATED,
   PRICING,
-  PRISMA_FITS,
+  KUMO_FITS,
   WRONG_CHOICE,
 } from "./_content";
 
@@ -158,7 +158,7 @@ function buildPlanetScalePage(minutes: number) {
           competitor: "PlanetScale",
           prisma: "Kumo Postgres",
           competitorItems: CHOOSE_PLANETSCALE,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
       </section>
 
@@ -219,7 +219,7 @@ function buildPlanetScalePage(minutes: number) {
               is separate app hosting in the same Kumo project.
             </p>
             <ul className={LIST}>
-              {PRISMA_FITS.map((item) => (
+              {KUMO_FITS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

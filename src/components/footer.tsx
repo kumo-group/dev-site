@@ -5,7 +5,6 @@ import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { SiteLink } from "@/components/site-link";
 import { siteConfig } from "@/lib/config";
 import { GooglePreferredSourceButton } from "@/components/google-preferred-source";
-import { ThemeToggle } from "@kumo-group/docs-ui/components/theme-toggle";
 
 // Reference-style footer (Fincrest): brand block on the left (logo,
 // email, Google link, copyright), link columns on the right, and the giant
@@ -54,13 +53,6 @@ export function Footer() {
             <p className="mt-3 text-sm leading-5 text-muted-foreground">
               &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
             </p>
-            {/* The selected button's colours are those of the blog's footer, not the
-                usual cyan accent, so the switch looks the same on both. */}
-            <ThemeToggle
-              aria-label="Colour theme"
-              className="mt-6 border-border"
-              activeClassName="bg-prism-cyan-50 text-prism-cyan-600 dark:bg-prism-cyan-950 dark:text-prism-cyan-500"
-            />
           </div>
 
           <div className="grid grid-cols-2 items-start gap-x-8 gap-y-8 sm:grid-cols-4 xl:grid-cols-5">
@@ -69,7 +61,7 @@ export function Footer() {
                 <h3 className="mb-3 text-sm font-semibold leading-5 text-foreground">{title}</h3>
                 <ul className="space-y-3 text-sm leading-5">
                   {items.map((item) => (
-                    <li key={item.href}>
+                    <li key={item.label}>
                       <SiteLink
                         href={item.href}
                         className="block text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground"

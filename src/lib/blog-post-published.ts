@@ -13,7 +13,7 @@ const FEED_URL = `${BLOG_ORIGIN}/blog/rss.xml`;
 const ONE_HOUR = 60 * 60;
 
 /** The Kumo ORM 8 launch post, at its address on prisma.io. */
-export const PRISMA_ORM_8_POST = "/blog/prisma-orm-8";
+export const KUMO_ORM_8_POST = "/blog/prisma-orm-8";
 
 /**
  * Whether the feed lists the post at this path. It matches the item's guid,

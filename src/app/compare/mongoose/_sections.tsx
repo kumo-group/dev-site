@@ -35,21 +35,21 @@ import {
   APART,
   CHECKED,
   CHOOSE_MONGOOSE,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   COMPARE_ROWS,
   FAQ,
   MONGOOSE_AUTHOR,
   MONGOOSE_TITLE,
   MONGOOSE_UPDATED,
-  MONGO_BLOG_PRISMA_NEXT,
-  PRISMA_MONGODB_BLOG,
-  PRISMA_MONGODB_PAGE,
+  MONGO_BLOG_KUMO_NEXT,
+  KUMO_MONGODB_BLOG,
+  KUMO_MONGODB_PAGE,
   PRICING,
   SAME_QUERY,
   SAME_QUERY_LINE_GROUPS,
   SWITCH_COMMANDS,
   SWITCH_MONGOOSE_SCHEMA,
-  SWITCH_PRISMA_CONTRACT,
+  SWITCH_KUMO_CONTRACT,
   WRONG_CHOICE,
   DATABASE_MATRIX,
   type DatabaseStatus,
@@ -143,11 +143,11 @@ const SOURCES = [
       { label: "db migrate", href: "/docs/cli/db-migrate" },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
       { label: "Kumo Postgres pricing", href: "/pricing" },
-      { label: "Kumo + MongoDB", href: PRISMA_MONGODB_PAGE },
-      { label: "MongoDB without compromise", href: PRISMA_MONGODB_BLOG },
+      { label: "Kumo + MongoDB", href: KUMO_MONGODB_PAGE },
+      { label: "MongoDB without compromise", href: KUMO_MONGODB_BLOG },
       {
         label: "Kumo Next: The TypeScript ODM You Always Wanted",
-        href: MONGO_BLOG_PRISMA_NEXT,
+        href: MONGO_BLOG_KUMO_NEXT,
       },
     ],
   },
@@ -202,11 +202,11 @@ function buildMongoosePage(minutes: number) {
           competitor: "Mongoose",
           prisma: "Kumo ORM",
           competitorItems: CHOOSE_MONGOOSE,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
         <p className="max-w-[68ch]">
           MongoDB&apos;s May 2026 post{" "}
-          <a href={MONGO_BLOG_PRISMA_NEXT} className={INLINE}>
+          <a href={MONGO_BLOG_KUMO_NEXT} className={INLINE}>
             Kumo Next: The TypeScript ODM You Always Wanted
           </a>{" "}
           is their write-up of this work: typed documents, a typed aggregation pipeline, and
@@ -306,7 +306,7 @@ function buildMongoosePage(minutes: number) {
         <p>
           Mongoose&apos;s MongoDB support next to the two Kumo ORM lines. Kumo ORM 8 is the
           current version, and Kumo ORM 7 is still supported. No means no support. The{" "}
-          <Link href={PRISMA_MONGODB_PAGE} className={INLINE}>
+          <Link href={KUMO_MONGODB_PAGE} className={INLINE}>
             MongoDB product page
           </Link>{" "}
           describes Kumo&apos;s schema and type-safe client for MongoDB, including embedded
@@ -469,7 +469,7 @@ function buildMongoosePage(minutes: number) {
           </CodeBlockTab>
           <CodeBlockTab value="contract">
             <CodeBlock allowCopy={false} className={CODE_BLOCK}>
-              {highlight(SWITCH_PRISMA_CONTRACT, "prisma")}
+              {highlight(SWITCH_KUMO_CONTRACT, "prisma")}
             </CodeBlock>
           </CodeBlockTab>
         </CodeBlockTabs>

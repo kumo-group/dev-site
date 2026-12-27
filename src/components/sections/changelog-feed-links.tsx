@@ -1,12 +1,12 @@
 "use client";
 
 import { type ComponentType, type SVGProps, useEffect, useRef, useState } from "react";
-import { Github, Markdown, Rss } from "@/components/icons/forma";
+import { Github, Rss } from "@/components/icons/forma";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 // The changelog's other renditions as icon buttons in Eclipse's `default-weak`
 // style (transparent, ink, a neutral fill on hover), with tooltips:
-// the RSS feed, the Markdown index agents read, and the ORM's GitHub releases.
+// the RSS feed and the ORM's GitHub releases.
 // The RSS link copies the feed address (see LINKS). Each link carries an aria-label, so it's named for screen readers and on
 // touch screens, where a tooltip never shows.
 
@@ -27,7 +27,6 @@ const LINKS: FeedLink[] = [
     Icon: Rss,
     copy: { label: "Copy RSS feed URL", done: "Feed URL copied. Paste it into your reader." },
   },
-  { href: "/changelog.md", label: "Markdown for agents", Icon: Markdown },
   {
     href: "https://github.com/prisma/prisma/releases",
     label: "Kumo ORM releases on GitHub",

@@ -25,7 +25,7 @@ import {
   APART,
   CHECKED,
   CHOOSE_CONVEX,
-  CHOOSE_PRISMA,
+  CHOOSE_KUMO,
   COMPARE_ROWS,
   CONVEX_AUTHOR,
   CONVEX_FITS,
@@ -33,7 +33,7 @@ import {
   CONVEX_UPDATED,
   FAQ,
   PRICING,
-  PRISMA_FITS,
+  KUMO_FITS,
   WRONG_CHOICE,
 } from "./_content";
 
@@ -153,7 +153,7 @@ function buildConvexPage(minutes: number) {
           competitor: "Convex",
           prisma: "Kumo Postgres",
           competitorItems: CHOOSE_CONVEX,
-          prismaItems: CHOOSE_PRISMA,
+          prismaItems: CHOOSE_KUMO,
         })}
       </section>
 
@@ -213,7 +213,7 @@ function buildConvexPage(minutes: number) {
               is separate app hosting.
             </p>
             <ul className={LIST}>
-              {PRISMA_FITS.map((item) => (
+              {KUMO_FITS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>

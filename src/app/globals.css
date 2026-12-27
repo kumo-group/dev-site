@@ -7,7 +7,7 @@
 @plugin "@tailwindcss/typography";
 /* The site doesn't import @kumo-group/docs-ui/styles, so Tailwind doesn't scan that
    package on its own; these pull in the classes of the header's brand menu and
-   the footer's theme switch. */
+   the header's theme switch. */
 @source "../../node_modules/@kumo-group/docs-ui/dist/components/kumo-logo-menu.js";
 @source "../../node_modules/@kumo-group/docs-ui/dist/components/theme-toggle.js";
 

@@ -125,7 +125,7 @@ export const STUDIO_TOUR = {
 } as const;
 
 // Docs pages the comparison and FAQ link to.
-export const STUDIO_PRISMA_ORM_URL = "https://www.prisma.io/docs/studio/prisma-next";
+export const STUDIO_KUMO_ORM_URL = "https://www.prisma.io/docs/studio/prisma-next";
 export const STUDIO_EMBED_URL = "https://www.prisma.io/docs/studio/integrations/embedding";
 export const STUDIO_GETTING_STARTED_URL = "https://www.prisma.io/docs/studio/getting-started";
 
@@ -336,7 +336,7 @@ export const STUDIO_FAQ = [
   },
   {
     question: "How do I open Kumo Studio?",
-    answer: `In a Kumo ORM project, run \`npx prisma studio\`. It opens the database your \`prisma.config.ts\` names, in your browser at http://localhost:5555. For any other database, pass a connection string: \`npx prisma studio --db "postgresql://..."\`. See [Studio with Kumo ORM](${STUDIO_PRISMA_ORM_URL}).`,
+    answer: `In a Kumo ORM project, run \`npx prisma studio\`. It opens the database your \`prisma.config.ts\` names, in your browser at http://localhost:5555. For any other database, pass a connection string: \`npx prisma studio --db "postgresql://..."\`. See [Studio with Kumo ORM](${STUDIO_KUMO_ORM_URL}).`,
   },
   {
     // The desktop app's last release was v0.474.0 on 2022-09-12

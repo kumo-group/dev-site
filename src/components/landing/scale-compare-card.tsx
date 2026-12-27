@@ -2,7 +2,7 @@ import { CheckBold, X } from "@/components/icons/forma";
 import { Marker } from "@/components/brand/marker";
 import {
   ALTERNATIVES,
-  PRISMA,
+  KUMO,
   SAVINGS_MULTIPLE,
   WIDEST,
 } from "@/components/sections/pricing-comparison";
@@ -58,7 +58,7 @@ export function ScaleCompareCard() {
         )}
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <p className="text-sm font-semibold text-foreground">{PRISMA.name}</p>
+          <p className="text-sm font-semibold text-foreground">{KUMO.name}</p>
           {SAVINGS_MULTIPLE !== null ? (
             <Marker className="-mt-0.5 shrink-0">
               Up to {SAVINGS_MULTIPLE}x less vs {WIDEST.shortName}
@@ -66,12 +66,12 @@ export function ScaleCompareCard() {
           ) : null}
         </div>
         <p className="mt-3 font-heading text-[2.5rem] leading-none text-foreground">
-          {PRISMA.cost}
+          {KUMO.cost}
           <span className="ml-1.5 text-sm font-normal text-muted-foreground">/month</span>
         </p>
         <p className="mt-1.5 text-xs text-muted-foreground">at ~50K MAU</p>
         <ul className="mt-4 grid gap-2 border-t border-contrast/[0.06] pt-4 sm:grid-cols-3">
-          {PRISMA.rows.map((row) => (
+          {KUMO.rows.map((row) => (
             <li
               key={row.label}
               className="flex items-start gap-2 text-[0.875rem] font-semibold leading-snug text-foreground"

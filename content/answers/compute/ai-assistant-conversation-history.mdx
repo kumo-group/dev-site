@@ -68,7 +68,7 @@ Use this database design and deployment checklist alongside the framework-specif
 
 ### 1. Choose one database creation workflow
 
-On Kumo Compute, `npx prisma deploy` deploys the existing repo as one service with its own install, build and start scripts; the server must listen on the port in `PORT` ([getting started](/docs/compute/getting-started)). Create a Kumo Postgres database in the project and set its URL as `DATABASE_URL`, and the model provider's API key as a second variable, in the project's [environment variables](/docs/compute/environment-variables). [Kumo Composer](/docs/composer/databases) is optional: use it to declare the database in code, and for a dependency named `db` the server gets its connection from `service.load().db.url`.
+On Kumo Compute, `npx kumo deploy` deploys the existing repo as one service with its own install, build and start scripts; the server must listen on the port in `PORT` ([getting started](/docs/compute/getting-started)). Create a Kumo Postgres database in the project and set its URL as `DATABASE_URL`, and the model provider's API key as a second variable, in the project's [environment variables](/docs/compute/environment-variables). [Kumo Composer](/docs/composer/databases) is optional: use it to declare the database in code, and for a dependency named `db` the server gets its connection from `service.load().db.url`.
 
 Create one database, not one in each place. Use a [test database](/postgres/typescript-test-environment) for migrations and assistant-driven changes.
 
@@ -155,11 +155,11 @@ For token-level resumption, persist chunks or events before relying on them as d
 
 ### 5. Deploy and test a return visit
 
-Authenticate and deploy a separate review environment. `deploy` runs the app's own install, build and start scripts; the first deploy of a new project needs its region in `PRISMA_REGION` ([deploy docs](/docs/cli/deploy)). These commands use the current [Kumo 8 CLI](/docs/orm/release-status) explicitly, so an older project-local CLI is not selected:
+Authenticate and deploy a separate review environment. `deploy` runs the app's own install, build and start scripts; the first deploy of a new project needs its region in `KUMO_REGION` ([deploy docs](/docs/cli/deploy)). These commands use the current [Kumo 8 CLI](/docs/orm/release-status) explicitly, so an older project-local CLI is not selected:
 
 ```sh
-npx prisma@latest auth login
-npx prisma@latest deploy --environment assistant-review
+npx kumo@latest auth login
+npx kumo@latest deploy --environment assistant-review
 ```
 
 Open the service URL returned by the deployment. Confirm that its database target is the intended review resource before applying migrations or testing writes. An externally supplied URL must point to a separate test database; changing the environment name does not isolate an external database by itself.
