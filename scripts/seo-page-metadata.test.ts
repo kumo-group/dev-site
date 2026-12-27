@@ -160,7 +160,7 @@ function resolvedTitle(metadata: Metadata): string {
 function ogImageUrl(metadata: Metadata): string {
   const images = metadata.openGraph?.images;
   const image = Array.isArray(images) ? images[0] : images;
-  assert.ok(image, "expected a generated OG image");
+  assert.ok(image, "expected an OG image");
   if (typeof image === "string") return image;
   if (image instanceof URL) return image.toString();
   assert.ok("url" in image, "expected an OG image descriptor with a url");
@@ -195,34 +195,10 @@ for (const page of PAGES) {
     );
   });
 
-  test(`${page.path}: OG card neither truncates nor repeats the product name`, () => {
+  test(`${page.path}: OG image is the static site card`, () => {
     const options = readPageMetadataOptions(page.path);
     const metadata = createPageMetadata({ ...options, path: page.path });
-    const card = new URL(ogImageUrl(metadata)).searchParams;
-    const headline = card.get("title") ?? "";
-    const kicker = card.get("kicker") ?? SITE_NAME;
-
-    assert.ok(headline.length > 0, "OG card has no headline");
-    assert.ok(!headline.endsWith("…"), `OG card headline is truncated: ${headline}`);
-    assert.ok(
-      page.title.endsWith(headline),
-      `OG card headline should come from the title: ${headline}`,
-    );
-    assert.ok(
-      !headline.includes(kicker),
-      `OG card would print "${kicker}" twice: kicker "${kicker}", headline "${headline}"`,
-    );
-    // The card's body text is clamped at 200 characters by design
-    // (`lib/og-card.ts`), so long descriptions ride on the card as an ellipsed
-    // prefix. The meta description tag itself always carries the full string.
-    const cardDescription = card.get("description") ?? "";
-    const unclamped = cardDescription.endsWith("…")
-      ? cardDescription.slice(0, -1).trimEnd()
-      : cardDescription;
-    assert.ok(
-      page.description.startsWith(unclamped),
-      `OG card description is not the approved copy: ${cardDescription}`,
-    );
+    assert.equal(new URL(ogImageUrl(metadata)).pathname, "/og.png");
   });
 }
 

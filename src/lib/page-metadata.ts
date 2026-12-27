@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getBaseUrl } from "@/lib/url";
 import { SITE_NAME } from "@/lib/site-metadata";
-import { getOgCardUrl } from "@/lib/og-card";
+import { siteConfig } from "@/lib/config";
 import { getAgentMarkdownPath, getMarkdownUrlPath } from "@/lib/agent-markdown";
 import { OG_HEIGHT, OG_WIDTH, type OgAccent } from "@kumo-group/docs-ui/components/og-image";
 
@@ -9,14 +9,13 @@ type PageMetadataOptions = {
   title: string;
   description: string;
   path: string;
-  /** Eyebrow on the generated card, e.g. "Kumo ORM". Defaults to the site name. */
+  /** Accepted from existing page metadata; the static site card does not use it. */
   ogKicker?: string;
-  /** Product accent on the generated card. Defaults to cyan. */
+  /** Accepted from existing page metadata; the static site card does not use it. */
   ogAccent?: OgAccent;
   /**
-   * A page with its own generated card (the app pages render a screenshot
-   * and the author on theirs) names its route here, with alt text for the
-   * platforms that read it. The default text card is skipped.
+   * A page with its own social card names its image here, with alt text for
+   * the platforms that read it. The default site card is skipped.
    */
   ogImage?: { path: string; alt: string };
 };
@@ -37,42 +36,14 @@ function withSiteName(title: string): string {
   return SITE_NAME_PATTERN.test(title) ? title : `${title} | ${SITE_NAME}`;
 }
 
-/**
- * The generated card already prints the kicker as its eyebrow, so a descriptive
- * title that opens with the same product name would print it twice: "Kumo ORM"
- * over "Kumo ORM | Type-Safe ORM for TypeScript and Node.js". When the leading
- * segment is exactly what the eyebrow already says, the card headline carries the
- * descriptive half alone. Titles that don't repeat the kicker are untouched, and
- * the `<title>`, `og:title`, and `twitter:title` always keep the full string.
- */
-function ogCardHeadline(rawTitle: string, kicker: string): string {
-  const separator = rawTitle.indexOf(" | ");
-  if (separator === -1) return rawTitle;
-
-  const lead = rawTitle.slice(0, separator);
-  const rest = rawTitle.slice(separator + 3);
-  const duplicatesKicker = lead === kicker || lead === `${SITE_NAME} ${kicker}`;
-
-  return duplicatesKicker ? rest : rawTitle;
-}
-
 export function createPageMetadata({
   title: rawTitle,
   description,
   path,
-  ogKicker,
-  ogAccent,
   ogImage,
 }: PageMetadataOptions): Metadata {
   const title = withSiteName(rawTitle);
-  const ogImagePath =
-    ogImage?.path ??
-    getOgCardUrl({
-      title: ogCardHeadline(rawTitle, ogKicker ?? SITE_NAME),
-      description,
-      kicker: ogKicker,
-      accent: ogAccent,
-    });
+  const ogImagePath = ogImage?.path ?? siteConfig.ogImage;
   const pathname = path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
   const baseUrl = getBaseUrl();
   const url = new URL(pathname, baseUrl).toString();
